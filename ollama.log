@@ -1,0 +1,1889 @@
+time=2026-11-22T21:23:38.208+05:30 level=INFO source=routes.go:2474 msg="server config" env="map[CUDA_VISIBLE_DEVICES: GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: LLAMA_ARG_FIT: LLAMA_ARG_FIT_TARGET: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_CREATE_REMOTE:false OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GO_TEMPLATE:true OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11434 OLLAMA_IGPU_ENABLE: OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:C:\\Users\\kaj88\\.ollama\\models OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:true ROCR_VISIBLE_DEVICES:]"
+time=2026-11-22T21:23:38.209+05:30 level=INFO source=routes.go:2476 msg="Ollama cloud disabled: false"
+time=2026-11-22T21:23:38.258+05:30 level=INFO source=images.go:1033 msg="total blobs: 13"
+time=2026-11-22T21:23:38.265+05:30 level=INFO source=images.go:1042 msg="total unused blobs removed: 0"
+time=2026-11-22T21:23:38.271+05:30 level=INFO source=routes.go:2536 msg="Listening on 127.0.0.1:11434 (version 0.40.16)"
+time=2026-11-22T21:23:38.279+05:30 level=INFO source=runner.go:60 msg="discovering available GPUs..."
+time=2026-11-22T21:23:38.686+05:30 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h11m9.418936496s consecutive_failures=0
+time=2026-11-22T21:23:49.079+05:30 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=CUDA compute=8.6 name=CUDA0 description="NVIDIA GeForce RTX 3060" libdirs=ollama,cuda_v13 driver=13.4 pci_id=0000:01:00.0 type=discrete total="12.0 GiB" available="11.0 GiB"
+time=2026-11-22T21:23:49.079+05:30 level=INFO source=routes.go:2586 msg="vram-based default context" total_vram="12.0 GiB" default_num_ctx=4096
+[GIN] 2026/11/22 - 21:23:49 | 200 | 211.71ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:23:50 | 200 |  66.32ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:25:43 | 200 |  77.27ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:25:43 | 200 |  111.1ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:26:04 | 200 |  22.23ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:26:24 | 200 |  19.19ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:26:44 | 200 |  33.87ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:27:04 | 200 |  27.52ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:27:24 | 200 |  23.04ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:27:44 | 200 |  23.25ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:28:15 | 200 |  17.95ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:28:25 | 200 |  18.15ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:28:44 | 200 |  56.76ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:29:03 | 200 |  30.42ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:29:23 | 200 |  21.51ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:29:43 | 200 |  23.15ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:30:03 | 200 |   23.8ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:30:23 | 200 |  28.49ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:30:43 | 200 |  18.19ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:31:03 | 200 |  21.18ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:31:23 | 200 |  18.93ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:31:43 | 200 |  27.27ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:32:03 | 200 |  21.08ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:32:23 | 200 |  18.13ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:32:43 | 200 |  19.44ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:33:03 | 200 |  24.13ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:33:23 | 200 |     25ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:33:43 | 200 |  30.58ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:34:03 | 200 |  82.22ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:34:23 | 200 |  22.58ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:34:43 | 200 |  27.03ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:35:03 | 200 |  37.09ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:35:23 | 200 |  23.62ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:35:43 | 200 |  44.89ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:36:03 | 200 |  29.15ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:36:23 | 200 |  32.04ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:36:43 | 200 |  38.41ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:37:03 | 200 |  22.29ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:37:23 | 200 |  24.58ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:37:43 | 200 |   23.5ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:38:03 | 200 |  25.89ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:38:23 | 200 |  27.66ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:38:43 | 200 |  29.06ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:39:03 | 200 |  25.57ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:39:23 | 200 |   23.1ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:39:43 | 200 |  25.21ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:40:03 | 200 |  23.66ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:40:23 | 200 |  19.49ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:40:43 | 200 |  31.52ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:41:03 | 200 |  28.05ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:41:23 | 200 |  29.14ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:41:43 | 200 |  26.46ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:42:03 | 200 |  28.08ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:42:23 | 200 |   27.5ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:42:43 | 200 |  26.18ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:43:03 | 200 |   23.1ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:43:23 | 200 |  32.64ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:43:43 | 200 |  30.18ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:44:03 | 200 |  34.41ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:44:23 | 200 |  24.61ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:44:43 | 200 |  22.14ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:45:03 | 200 |  26.33ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:45:23 | 200 |  25.13ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:45:43 | 200 |  26.99ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:46:03 | 200 |  27.51ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:46:23 | 200 |  29.35ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:46:43 | 200 |  30.83ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:47:03 | 200 |  30.45ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:47:23 | 200 |  27.32ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:47:43 | 200 |  21.75ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:48:03 | 200 |  21.99ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:48:23 | 200 |  24.61ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:48:43 | 200 |  23.28ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:49:03 | 200 |  25.31ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:49:23 | 200 |  27.45ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:49:43 | 200 |  21.18ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:50:03 | 200 |  27.04ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:50:23 | 200 |  20.92ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:50:43 | 200 |   25.2ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:51:03 | 200 |  29.91ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:51:23 | 200 |  32.42ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:51:43 | 200 |  24.58ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:52:03 | 200 |  22.37ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:52:23 | 200 |  26.88ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:52:43 | 200 |  24.51ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:53:03 | 200 |  27.72ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:53:23 | 200 |   23.7ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:53:43 | 200 |  22.99ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:54:03 | 200 |  27.95ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:54:23 | 200 |  34.83ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:54:43 | 200 |  27.62ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:55:04 | 200 |   24.9ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:55:24 | 200 |   20.8ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:55:43 | 200 |  30.61ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:56:04 | 200 |  24.84ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:56:24 | 200 |  34.77ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:56:44 | 200 |  19.27ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:57:15 | 200 |   25.5ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:58:15 | 200 |  36.77ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:58:28 | 200 |   54.2ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:58:43 | 200 |  26.63ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:59:03 | 200 |  29.17ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:59:24 | 200 |  29.27ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 21:59:44 | 200 |  27.77ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:00:04 | 200 |  37.05ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:01:15 | 200 |  38.92ms |       127.0.0.1 | GET      "/api/tags"
+time=2026-11-22T22:01:28.158+05:30 level=INFO source=sched.go:1176 msg="disabling mmap for llama-server load by default" model=C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 reason=windows_cuda
+time=2026-11-22T22:01:28.160+05:30 level=INFO source=server.go:107 msg="using llama-server for model" model=C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730
+time=2026-11-22T22:01:28.168+05:30 level=INFO source=llama_server.go:467 msg="starting llama-server" cmd="C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model C:\\Users\\kaj88\\.ollama\\models\\blobs\\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 --port 56870 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 1024 -ub 1024 --context-shift --keep 4"
+time=2026-11-22T22:01:28.175+05:30 level=INFO source=sched.go:651 msg="system memory" total="15.9 GiB" free="5.7 GiB" free_swap="5.2 GiB"
+time=2026-11-22T22:01:28.175+05:30 level=INFO source=sched.go:658 msg="gpu memory" id=0 library=CUDA available="10.5 GiB" free="11.0 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-11-22T22:01:28.175+05:30 level=INFO source=llama_server.go:1098 msg="loading model via llama-server" model=C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730
+time=2026-11-22T22:01:28.175+05:30 level=INFO source=llama_server.go:1351 msg="waiting for llama-server to start responding"
+time=2026-11-22T22:01:28.176+05:30 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server error"
+srv  llama_server: initializing ...
+load_backend: loaded CPU backend from C:\Users\kaj88\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-haswell.dll
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 12287 MiB):
+  Device 0: NVIDIA GeForce RTX 3060, compute capability 8.6, VMM: yes, VRAM: 12287 MiB
+load_backend: loaded CUDA backend from C:\Users\kaj88\AppData\Local\Programs\Ollama\lib\ollama\cuda_v13\ggml-cuda.dll
+cmn  common_param: common_params_print_info: build 1 (6c01da627) with Clang 18.1.8 for Windows AMD64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - CPU     : Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz (16314 MiB, 5657 MiB free)
+cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 3060 (12287 MiB, 11255 MiB free)
+cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,890,1000,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | 
+srv  init_listene: The UI is disabled
+srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv          init: using 7 threads for HTTP server
+srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+srv    load_model: loading model 'C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730'
+srv    load_model: local path 'C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730'
+cmn  common_fit_a: fitting params to device memory ...
+cmn  common_fit_a: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+time=2026-11-22T22:01:28.433+05:30 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server loading model"
+common_memory_breakdown_print: | memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - CUDA0 (RTX 3060)   | 12287 = 11255 + (5374 =  4168 +     896 +     310) +       -4341 |
+common_memory_breakdown_print: |   - Host               |                   380 =   292 +       0 +      88                |
+common_params_fit_impl: projected to use 5374 MiB of device memory vs. 11255 MiB of free device memory
+common_params_fit_impl: will leave 5880 >= 1024 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.34 seconds
+llama_model_loader: loaded meta data with 34 key-value pairs and 339 tensors from C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 7B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+llama_model_loader: - kv   5:                         general.size_label str              = 7B
+llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-7...
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 7B
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-7B
+llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv  14:                          qwen2.block_count u32              = 28
+llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 3584
+llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 18944
+llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 28
+llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 4
+llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  22:                          general.file_type u32              = 15
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  141 tensors
+llama_model_loader: - type q4_K:  169 tensors
+llama_model_loader: - type q6_K:   29 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 4.36 GiB (4.91 BPW) 
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 3060) (0000:01:00.0) - 11255 MiB free
+load: 0 unused tokens
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 128247 ('</s>')
+load:   - 151643 ('<|endoftext|>')
+load:   - 151645 ('<|im_end|>')
+load:   - 151662 ('<|fim_pad|>')
+load:   - 151663 ('<|repo_name|>')
+load:   - 151664 ('<|file_sep|>')
+load: special tokens cache size = 23
+load: token to piece cache size = 0.9310 MB
+print_info: arch                  = qwen2
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 32768
+print_info: n_embd_inp            = 3584
+print_info: n_embd                = 3584
+print_info: n_embd_out            = 3584
+print_info: n_layer               = 28
+print_info: n_layer_all           = 28
+print_info: n_head                = 28
+print_info: n_head_kv             = 4
+print_info: n_rot                 = 128
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 128
+print_info: n_embd_head_v         = 128
+print_info: n_gqa                 = 7
+print_info: n_embd_k_gqa          = 512
+print_info: n_embd_v_gqa          = 512
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 18944
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 1000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 32768
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 7B
+print_info: model params          = 7.62 B
+print_info: general.name          = Qwen2.5 7B Instruct
+print_info: vocab type            = BPE
+print_info: n_vocab               = 152064
+print_info: n_merges              = 151387
+print_info: BOS token             = 151643 '<|endoftext|>'
+print_info: EOS token             = 151645 '<|im_end|>'
+print_info: EOT token             = 151645 '<|im_end|>'
+print_info: PAD token             = 151643 '<|endoftext|>'
+print_info: LF token              = 198 'Ċ'
+print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+print_info: FIM MID token         = 151660 '<|fim_middle|>'
+print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+print_info: FIM REP token         = 151663 '<|repo_name|>'
+print_info: FIM SEP token         = 151664 '<|file_sep|>'
+print_info: EOG token             = 128247 '</s>'
+print_info: EOG token             = 151643 '<|endoftext|>'
+print_info: EOG token             = 151645 '<|im_end|>'
+print_info: EOG token             = 151662 '<|fim_pad|>'
+print_info: EOG token             = 151663 '<|repo_name|>'
+print_info: EOG token             = 151664 '<|file_sep|>'
+print_info: max token length      = 256
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 27 repeating layers to GPU
+load_tensors: offloaded 29/29 layers to GPU
+load_tensors:        CUDA0 model buffer size =  4168.09 MiB
+load_tensors:    CUDA_Host model buffer size =   292.36 MiB
+cmn  common_init_: added </s> logit bias = -inf
+cmn  common_init_: added <|endoftext|> logit bias = -inf
+cmn  common_init_: added <|im_end|> logit bias = -inf
+cmn  common_init_: added <|fim_pad|> logit bias = -inf
+cmn  common_init_: added <|repo_name|> logit bias = -inf
+cmn  common_init_: added <|file_sep|> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 16384
+llama_context: n_ctx_seq             = 16384
+llama_context: n_batch               = 1024
+llama_context: n_ubatch              = 1024
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 1000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 1
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (16384) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     0.58 MiB
+llama_kv_cache:      CUDA0 KV buffer size =   896.00 MiB
+llama_kv_cache: size =  896.00 MiB ( 16384 cells,  28 layers,  1/1 seqs), K (f16):  448.00 MiB, V (f16):  448.00 MiB
+llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:      CUDA0 compute buffer size =   310.03 MiB
+sched_reserve:  CUDA_Host compute buffer size =    88.04 MiB
+sched_reserve: graph: nodes = 961, splits = 2, input objects = 4, input tensors = 9
+sched_reserve: reserve took 25.79 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 4
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+spec common_specu: no implementations specified for speculative decoding
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  server_run_i: model loaded
+srv  server_on_li: listening on http://127.0.0.1:56870
+srv  update_slots: all slots are idle
+time=2026-11-22T22:01:41.590+05:30 level=INFO source=llama_server.go:1418 msg="llama-server started in 13.42 seconds"
+time=2026-11-22T22:01:41.590+05:30 level=INFO source=images.go:431 msg="template selection" model=registry.ollama.ai/library/qwen2.5:7b selected=go_template renderer="" parser="" go_template="[completion tools]" chat_template="[tools completion]" harmony=null renderer_parser=null
+time=2026-11-22T22:01:41.590+05:30 level=INFO source=sched.go:775 msg="loaded runners" count=1
+time=2026-11-22T22:01:41.590+05:30 level=INFO source=llama_server.go:1351 msg="waiting for llama-server to start responding"
+time=2026-11-22T22:01:41.594+05:30 level=INFO source=llama_server.go:1418 msg="llama-server started in 13.42 seconds"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+srv  get_availabl: updating prompt cache
+srv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 16384 tokens, 8589934592 est)
+srv  get_availabl: prompt cache update took 0.32 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 11017
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 1024, memory_seq_rm [1024, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 2048, memory_seq_rm [2048, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 3072, memory_seq_rm [3072, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 4096, memory_seq_rm [4096, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 5120, memory_seq_rm [5120, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 6144, memory_seq_rm [6144, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 7168, memory_seq_rm [7168, end)
+slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8192, progress = 0.74, t =   3.44 s / 2381.62 tokens per second
+slot   operator(): id  0 | task 0 | cached n_tokens = 8192, memory_seq_rm [8192, end)
+slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   9216, progress = 0.84, t =   3.96 s / 2325.45 tokens per second
+slot   operator(): id  0 | task 0 | cached n_tokens = 9216, memory_seq_rm [9216, end)
+slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  10240, progress = 0.93, t =   4.50 s / 2274.10 tokens per second
+slot   operator(): id  0 | task 0 | cached n_tokens = 10240, memory_seq_rm [10240, end)
+slot init_sampler: id  0 | task 0 | init sampler, took 1.17 ms, tokens: text = 11017, total = 11017
+slot print_timing: id  0 | task 0 | prompt eval time =    5517.62 ms / 11017 tokens (    0.50 ms per token,  1996.70 tokens per second)
+slot print_timing: id  0 | task 0 |        eval time =    1678.99 ms /    96 tokens (   17.67 ms per token,    56.58 tokens per second)
+slot print_timing: id  0 | task 0 |       total time =    7196.60 ms / 11113 tokens
+slot print_timing: id  0 | task 0 |    graphs reused =         95
+slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 11112, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:01:48 | 200 |   22.31s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.036 (345/9666) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 11112, t_last = 20640969
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 11112, total state size = 607.815 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.031, f_sim = 0.036
+srv          load:    - prompt with length   11112, lcp =     345, f_keep = 0.031, f_sim = 0.036
+srv        update:  - cache state: 1 prompts, 607.815 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 00000220F7B08F60:   11112 tokens, checkpoints:  0,   607.815 MiB
+srv  get_availabl: prompt cache update took 323.92 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 107 | processing task, is_child = 0
+slot   operator(): id  0 | task 107 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 9666
+slot   operator(): id  0 | task 107 | cached n_tokens = 345, memory_seq_rm [345, end)
+slot   operator(): id  0 | task 107 | cached n_tokens = 1369, memory_seq_rm [1369, end)
+slot   operator(): id  0 | task 107 | cached n_tokens = 2393, memory_seq_rm [2393, end)
+slot   operator(): id  0 | task 107 | cached n_tokens = 3417, memory_seq_rm [3417, end)
+slot   operator(): id  0 | task 107 | cached n_tokens = 4441, memory_seq_rm [4441, end)
+slot   operator(): id  0 | task 107 | cached n_tokens = 5465, memory_seq_rm [5465, end)
+slot   operator(): id  0 | task 107 | cached n_tokens = 6489, memory_seq_rm [6489, end)
+slot   operator(): id  0 | task 107 | cached n_tokens = 7513, memory_seq_rm [7513, end)
+slot print_timing: id  0 | task 107 | prompt processing, n_tokens =   8192, progress = 0.88, t =   3.28 s / 2495.45 tokens per second
+slot   operator(): id  0 | task 107 | cached n_tokens = 8537, memory_seq_rm [8537, end)
+slot print_timing: id  0 | task 107 | prompt processing, n_tokens =   9216, progress = 0.99, t =   3.81 s / 2417.80 tokens per second
+slot   operator(): id  0 | task 107 | cached n_tokens = 9561, memory_seq_rm [9561, end)
+slot init_sampler: id  0 | task 107 | init sampler, took 1.01 ms, tokens: text = 9666, total = 9666
+slot print_timing: id  0 | task 107 | prompt eval time =    4495.92 ms /  9321 tokens (    0.48 ms per token,  2073.21 tokens per second)
+slot print_timing: id  0 | task 107 |        eval time =    1867.19 ms /   107 tokens (   17.62 ms per token,    56.77 tokens per second)
+slot print_timing: id  0 | task 107 |       total time =    6363.11 ms /  9428 tokens
+slot print_timing: id  0 | task 107 |    graphs reused =        199
+slot print_timing: id  0 | task 107 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 107 | stop processing: n_tokens = 9772, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:01:55 | 200 |    6.74s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.031 (345/11070) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 9772, t_last = 27422948
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 9772, total state size = 534.519 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.035, f_sim = 0.031
+srv          load:    - prompt with length   11112, lcp =     345, f_keep = 0.031, f_sim = 0.031
+srv          load:    - prompt with length    9772, lcp =     345, f_keep = 0.035, f_sim = 0.031
+srv        update:  - cache state: 2 prompts, 1142.334 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 00000220F7B08F60:   11112 tokens, checkpoints:  0,   607.815 MiB
+srv        update:    - prompt 00000220F7B07840:    9772 tokens, checkpoints:  0,   534.519 MiB
+srv  get_availabl: prompt cache update took 289.29 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 224 | processing task, is_child = 0
+slot   operator(): id  0 | task 224 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 11070
+slot   operator(): id  0 | task 224 | cached n_tokens = 345, memory_seq_rm [345, end)
+slot   operator(): id  0 | task 224 | cached n_tokens = 1369, memory_seq_rm [1369, end)
+slot   operator(): id  0 | task 224 | cached n_tokens = 2393, memory_seq_rm [2393, end)
+slot   operator(): id  0 | task 224 | cached n_tokens = 3417, memory_seq_rm [3417, end)
+slot   operator(): id  0 | task 224 | cached n_tokens = 4441, memory_seq_rm [4441, end)
+slot   operator(): id  0 | task 224 | cached n_tokens = 5465, memory_seq_rm [5465, end)
+slot   operator(): id  0 | task 224 | cached n_tokens = 6489, memory_seq_rm [6489, end)
+slot   operator(): id  0 | task 224 | cached n_tokens = 7513, memory_seq_rm [7513, end)
+slot print_timing: id  0 | task 224 | prompt processing, n_tokens =   8192, progress = 0.77, t =   3.34 s / 2449.33 tokens per second
+slot   operator(): id  0 | task 224 | cached n_tokens = 8537, memory_seq_rm [8537, end)
+slot print_timing: id  0 | task 224 | prompt processing, n_tokens =   9216, progress = 0.86, t =   3.88 s / 2374.04 tokens per second
+slot   operator(): id  0 | task 224 | cached n_tokens = 9561, memory_seq_rm [9561, end)
+slot print_timing: id  0 | task 224 | prompt processing, n_tokens =  10240, progress = 0.96, t =   4.44 s / 2306.84 tokens per second
+slot   operator(): id  0 | task 224 | cached n_tokens = 10585, memory_seq_rm [10585, end)
+slot init_sampler: id  0 | task 224 | init sampler, took 1.15 ms, tokens: text = 11070, total = 11070
+slot print_timing: id  0 | task 224 | prompt eval time =    5318.46 ms / 10725 tokens (    0.50 ms per token,  2016.56 tokens per second)
+slot print_timing: id  0 | task 224 |        eval time =    1743.72 ms /   101 tokens (   17.44 ms per token,    57.35 tokens per second)
+slot print_timing: id  0 | task 224 |       total time =    7062.17 ms / 10826 tokens
+slot print_timing: id  0 | task 224 |    graphs reused =        298
+slot print_timing: id  0 | task 224 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 224 | stop processing: n_tokens = 11170, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:02:03 | 200 |    7.39s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.038 (345/9037) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 11170, t_last = 34839655
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 11170, total state size = 610.988 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.031, f_sim = 0.038
+srv          load:    - prompt with length   11112, lcp =     345, f_keep = 0.031, f_sim = 0.038
+srv          load:    - prompt with length    9772, lcp =     345, f_keep = 0.035, f_sim = 0.038
+srv          load:    - prompt with length   11170, lcp =     345, f_keep = 0.031, f_sim = 0.038
+srv        update:  - cache state: 3 prompts, 1753.322 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 00000220F7B08F60:   11112 tokens, checkpoints:  0,   607.815 MiB
+srv        update:    - prompt 00000220F7B07840:    9772 tokens, checkpoints:  0,   534.519 MiB
+srv        update:    - prompt 00000220F7B090A0:   11170 tokens, checkpoints:  0,   610.988 MiB
+srv  get_availabl: prompt cache update took 298.79 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 336 | processing task, is_child = 0
+slot   operator(): id  0 | task 336 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 9037
+slot   operator(): id  0 | task 336 | cached n_tokens = 345, memory_seq_rm [345, end)
+slot   operator(): id  0 | task 336 | cached n_tokens = 1369, memory_seq_rm [1369, end)
+slot   operator(): id  0 | task 336 | cached n_tokens = 2393, memory_seq_rm [2393, end)
+slot   operator(): id  0 | task 336 | cached n_tokens = 3417, memory_seq_rm [3417, end)
+slot   operator(): id  0 | task 336 | cached n_tokens = 4441, memory_seq_rm [4441, end)
+slot   operator(): id  0 | task 336 | cached n_tokens = 5465, memory_seq_rm [5465, end)
+slot   operator(): id  0 | task 336 | cached n_tokens = 6489, memory_seq_rm [6489, end)
+slot   operator(): id  0 | task 336 | cached n_tokens = 7513, memory_seq_rm [7513, end)
+slot print_timing: id  0 | task 336 | prompt processing, n_tokens =   8192, progress = 0.94, t =   3.34 s / 2450.99 tokens per second
+slot   operator(): id  0 | task 336 | cached n_tokens = 8537, memory_seq_rm [8537, end)
+slot init_sampler: id  0 | task 336 | init sampler, took 0.93 ms, tokens: text = 9037, total = 9037
+slot print_timing: id  0 | task 336 | prompt eval time =    4172.14 ms /  8692 tokens (    0.48 ms per token,  2083.34 tokens per second)
+slot print_timing: id  0 | task 336 |        eval time =    1904.57 ms /   110 tokens (   17.47 ms per token,    57.23 tokens per second)
+slot print_timing: id  0 | task 336 |       total time =    6076.71 ms /  8802 tokens
+slot print_timing: id  0 | task 336 |    graphs reused =        406
+slot print_timing: id  0 | task 336 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 336 | stop processing: n_tokens = 9146, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:02:09 | 200 |    6.41s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.002 (6/3090) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 9146, t_last = 41278144
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 9146, total state size = 500.277 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length   11112, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    9772, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length   11170, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    9146, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv        update:  - cache state: 4 prompts, 2253.599 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 00000220F7B08F60:   11112 tokens, checkpoints:  0,   607.815 MiB
+srv        update:    - prompt 00000220F7B07840:    9772 tokens, checkpoints:  0,   534.519 MiB
+srv        update:    - prompt 00000220F7B090A0:   11170 tokens, checkpoints:  0,   610.988 MiB
+srv        update:    - prompt 00000220F7B07340:    9146 tokens, checkpoints:  0,   500.277 MiB
+srv  get_availabl: prompt cache update took 252.28 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 455 | processing task, is_child = 0
+slot   operator(): id  0 | task 455 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 3090
+slot   operator(): id  0 | task 455 | cached n_tokens = 6, memory_seq_rm [6, end)
+slot   operator(): id  0 | task 455 | cached n_tokens = 1030, memory_seq_rm [1030, end)
+slot   operator(): id  0 | task 455 | cached n_tokens = 2054, memory_seq_rm [2054, end)
+slot   operator(): id  0 | task 455 | cached n_tokens = 3078, memory_seq_rm [3078, end)
+slot init_sampler: id  0 | task 455 | init sampler, took 0.34 ms, tokens: text = 3090, total = 3090
+[GIN] 2026/11/22 - 22:02:13 | 200 |  27.22ms |       127.0.0.1 | GET      "/api/tags"
+slot print_timing: id  0 | task 455 | n_gen =    170, tg =  56.10 t/s, tg_3s =  56.43 t/s
+slot print_timing: id  0 | task 455 | n_gen =    337, tg =  55.87 t/s, tg_3s =  55.63 t/s
+slot print_timing: id  0 | task 455 | n_gen =    506, tg =  55.92 t/s, tg_3s =  56.02 t/s
+slot print_timing: id  0 | task 455 | prompt eval time =    1505.38 ms /  3084 tokens (    0.49 ms per token,  2048.65 tokens per second)
+slot print_timing: id  0 | task 455 |        eval time =    9993.10 ms /   559 tokens (   17.91 ms per token,    55.84 tokens per second)
+slot print_timing: id  0 | task 455 |       total time =   11498.48 ms /  3643 tokens
+slot print_timing: id  0 | task 455 |    graphs reused =        961
+slot print_timing: id  0 | task 455 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 455 | stop processing: n_tokens = 3648, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:02:21 | 200 |   11.76s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.094 (271/2886) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 3648, t_last = 53092337
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 3648, total state size = 199.542 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.074, f_sim = 0.094
+srv          load:    - prompt with length   11112, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    9772, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length   11170, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    9146, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    3648, lcp =     271, f_keep = 0.074, f_sim = 0.094
+srv        update:  - cache state: 5 prompts, 2453.142 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 00000220F7B08F60:   11112 tokens, checkpoints:  0,   607.815 MiB
+srv        update:    - prompt 00000220F7B07840:    9772 tokens, checkpoints:  0,   534.519 MiB
+srv        update:    - prompt 00000220F7B090A0:   11170 tokens, checkpoints:  0,   610.988 MiB
+srv        update:    - prompt 00000220F7B07340:    9146 tokens, checkpoints:  0,   500.277 MiB
+srv        update:    - prompt 000002211EF602C0:    3648 tokens, checkpoints:  0,   199.542 MiB
+srv  get_availabl: prompt cache update took 115.56 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 1018 | processing task, is_child = 0
+slot   operator(): id  0 | task 1018 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 2886
+slot   operator(): id  0 | task 1018 | cached n_tokens = 271, memory_seq_rm [271, end)
+slot   operator(): id  0 | task 1018 | cached n_tokens = 1295, memory_seq_rm [1295, end)
+slot   operator(): id  0 | task 1018 | cached n_tokens = 2319, memory_seq_rm [2319, end)
+slot init_sampler: id  0 | task 1018 | init sampler, took 0.30 ms, tokens: text = 2886, total = 2886
+[GIN] 2026/11/22 - 22:02:23 | 200 |  19.71ms |       127.0.0.1 | GET      "/api/tags"
+slot print_timing: id  0 | task 1018 | n_gen =    169, tg =  55.92 t/s, tg_3s =  56.25 t/s
+slot print_timing: id  0 | task 1018 | n_gen =    338, tg =  55.99 t/s, tg_3s =  56.05 t/s
+slot print_timing: id  0 | task 1018 | n_gen =    506, tg =  55.88 t/s, tg_3s =  55.66 t/s
+slot print_timing: id  0 | task 1018 | prompt eval time =    1306.14 ms /  2615 tokens (    0.50 ms per token,  2002.09 tokens per second)
+slot print_timing: id  0 | task 1018 |        eval time =   10150.62 ms /   568 tokens (   17.90 ms per token,    55.86 tokens per second)
+slot print_timing: id  0 | task 1018 |       total time =   11456.76 ms /  3183 tokens
+slot print_timing: id  0 | task 1018 |    graphs reused =       1525
+slot print_timing: id  0 | task 1018 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 1018 | stop processing: n_tokens = 3453, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:02:32 | 200 |    11.6s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.098 (283/2877) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 3453, t_last = 64743485
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 3453, total state size = 188.876 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.082, f_sim = 0.098
+srv          load:    - prompt with length   11112, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    9772, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length   11170, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    9146, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    3648, lcp =     271, f_keep = 0.074, f_sim = 0.094
+srv          load:    - prompt with length    3453, lcp =     283, f_keep = 0.082, f_sim = 0.098
+srv        update:  - cache state: 6 prompts, 2642.018 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 00000220F7B08F60:   11112 tokens, checkpoints:  0,   607.815 MiB
+srv        update:    - prompt 00000220F7B07840:    9772 tokens, checkpoints:  0,   534.519 MiB
+srv        update:    - prompt 00000220F7B090A0:   11170 tokens, checkpoints:  0,   610.988 MiB
+srv        update:    - prompt 00000220F7B07340:    9146 tokens, checkpoints:  0,   500.277 MiB
+srv        update:    - prompt 000002211EF602C0:    3648 tokens, checkpoints:  0,   199.542 MiB
+srv        update:    - prompt 000002211EF60680:    3453 tokens, checkpoints:  0,   188.876 MiB
+srv  get_availabl: prompt cache update took 108.84 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 1589 | processing task, is_child = 0
+slot   operator(): id  0 | task 1589 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 2877
+slot   operator(): id  0 | task 1589 | cached n_tokens = 283, memory_seq_rm [283, end)
+slot   operator(): id  0 | task 1589 | cached n_tokens = 1307, memory_seq_rm [1307, end)
+slot   operator(): id  0 | task 1589 | cached n_tokens = 2331, memory_seq_rm [2331, end)
+slot init_sampler: id  0 | task 1589 | init sampler, took 0.30 ms, tokens: text = 2877, total = 2877
+slot print_timing: id  0 | task 1589 | n_gen =    169, tg =  55.88 t/s, tg_3s =  56.22 t/s
+slot print_timing: id  0 | task 1589 | n_gen =    338, tg =  55.93 t/s, tg_3s =  55.98 t/s
+slot print_timing: id  0 | task 1589 | n_gen =    505, tg =  55.75 t/s, tg_3s =  55.40 t/s
+[GIN] 2026/11/22 - 22:02:43 | 200 |  40.25ms |       127.0.0.1 | GET      "/api/tags"
+slot print_timing: id  0 | task 1589 | prompt eval time =    1277.95 ms /  2594 tokens (    0.49 ms per token,  2029.81 tokens per second)
+slot print_timing: id  0 | task 1589 |        eval time =   10203.09 ms /   568 tokens (   17.99 ms per token,    55.57 tokens per second)
+slot print_timing: id  0 | task 1589 |       total time =   11481.05 ms /  3162 tokens
+slot print_timing: id  0 | task 1589 |    graphs reused =       2089
+slot print_timing: id  0 | task 1589 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 1589 | stop processing: n_tokens = 3444, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:02:44 | 200 |   11.61s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/22 - 22:03:03 | 200 |  76.07ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:03:23 | 200 |  63.01ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:03:43 | 200 | 125.93ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:04:03 | 200 |  55.17ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:04:23 | 200 |  75.61ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:04:43 | 200 |  56.75ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:05:03 | 200 |  64.87ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:05:23 | 200 |  42.14ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:05:43 | 200 |  53.71ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:06:03 | 200 |  64.48ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:06:23 | 200 |  48.87ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:06:43 | 200 |  51.53ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:07:03 | 200 |  53.09ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:07:23 | 200 |  31.22ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:07:43 | 200 |  20.94ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:08:03 | 200 |  25.15ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:08:23 | 200 |  19.79ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:08:43 | 200 |  24.63ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:09:03 | 200 |  24.31ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:09:23 | 200 |  43.48ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:09:43 | 200 |  27.57ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:10:03 | 200 |  24.56ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:10:23 | 200 |  18.77ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:10:43 | 200 |  17.55ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:11:03 | 200 |  18.11ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:11:23 | 200 |  26.87ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:11:43 | 200 |  24.54ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:12:03 | 200 |  26.79ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:12:23 | 200 |   19.9ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:12:43 | 200 |  22.15ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:13:03 | 200 |  22.57ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:13:23 | 200 |  29.99ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:13:43 | 200 |  24.04ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:14:04 | 200 |  39.82ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:14:24 | 200 |  28.53ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:14:44 | 200 |  30.33ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:15:15 | 200 |  28.48ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:15:23 | 200 |   21.2ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:15:44 | 200 |  19.81ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:16:03 | 200 |  37.67ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:16:23 | 200 |  19.35ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:16:43 | 200 | 124.45ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:17:03 | 200 |  33.31ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:17:23 | 200 |  42.64ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:17:43 | 200 |  36.93ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:18:03 | 200 |  29.08ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:18:23 | 200 |  34.62ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:18:43 | 200 |  25.11ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:19:03 | 200 |   21.9ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:19:23 | 200 |  36.47ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:19:43 | 200 |  30.75ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:20:03 | 200 |  28.76ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:20:23 | 200 |  21.04ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:20:43 | 200 |  29.14ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:21:04 | 200 |  18.28ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:21:24 | 200 |  18.37ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:21:44 | 200 |   25.8ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:22:15 | 200 |  20.97ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:22:53 | 200 |  44.58ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:23:03 | 200 |  24.14ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:23:23 | 200 |  19.71ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:23:43 | 200 |  26.44ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:24:03 | 200 |  24.34ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:24:23 | 200 |  23.42ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:24:43 | 200 |  20.49ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:25:03 | 200 |  23.24ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:25:23 | 200 |  23.19ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:25:43 | 200 |  27.93ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:26:03 | 200 |   21.3ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:26:23 | 200 |  24.19ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:26:43 | 200 |  20.44ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:27:03 | 200 |  25.07ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:27:23 | 200 |  22.34ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:27:43 | 200 |  21.12ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:28:04 | 200 |  21.14ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:28:24 | 200 |  21.37ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:28:44 | 200 |  20.05ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:29:15 | 200 |  23.34ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:30:15 | 200 |  25.51ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:31:15 | 200 |  25.18ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:32:15 | 200 |  17.46ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:32:23 | 200 |  32.33ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:32:43 | 200 |   25.2ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:33:03 | 200 |  29.27ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:33:23 | 200 |  22.83ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:33:43 | 200 |  21.67ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:34:03 | 200 |  23.25ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:34:23 | 200 |  21.52ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:34:43 | 200 |   32.8ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:35:03 | 200 |  33.37ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:35:23 | 200 |  27.33ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:35:44 | 200 |  30.02ms |       127.0.0.1 | GET      "/api/tags"
+time=2026-11-22T22:35:53.423+05:30 level=INFO source=sched.go:1176 msg="disabling mmap for llama-server load by default" model=C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 reason=windows_cuda
+time=2026-11-22T22:35:53.423+05:30 level=INFO source=server.go:107 msg="using llama-server for model" model=C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730
+time=2026-11-22T22:35:53.431+05:30 level=INFO source=llama_server.go:467 msg="starting llama-server" cmd="C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model C:\\Users\\kaj88\\.ollama\\models\\blobs\\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 --port 50977 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 1024 -ub 1024 --context-shift --keep 4"
+time=2026-11-22T22:35:53.437+05:30 level=INFO source=sched.go:651 msg="system memory" total="15.9 GiB" free="6.4 GiB" free_swap="5.4 GiB"
+time=2026-11-22T22:35:53.437+05:30 level=INFO source=sched.go:658 msg="gpu memory" id=0 library=CUDA available="10.5 GiB" free="11.0 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-11-22T22:35:53.437+05:30 level=INFO source=llama_server.go:1098 msg="loading model via llama-server" model=C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730
+time=2026-11-22T22:35:53.437+05:30 level=INFO source=llama_server.go:1351 msg="waiting for llama-server to start responding"
+time=2026-11-22T22:35:53.439+05:30 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server error"
+srv  llama_server: initializing ...
+load_backend: loaded CPU backend from C:\Users\kaj88\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-haswell.dll
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 12287 MiB):
+  Device 0: NVIDIA GeForce RTX 3060, compute capability 8.6, VMM: yes, VRAM: 12287 MiB
+load_backend: loaded CUDA backend from C:\Users\kaj88\AppData\Local\Programs\Ollama\lib\ollama\cuda_v13\ggml-cuda.dll
+cmn  common_param: common_params_print_info: build 1 (6c01da627) with Clang 18.1.8 for Windows AMD64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - CPU     : Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz (16314 MiB, 6382 MiB free)
+cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 3060 (12287 MiB, 11255 MiB free)
+cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,890,1000,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | 
+srv  init_listene: The UI is disabled
+srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv          init: using 7 threads for HTTP server
+srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+srv    load_model: loading model 'C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730'
+srv    load_model: local path 'C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730'
+cmn  common_fit_a: fitting params to device memory ...
+cmn  common_fit_a: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+time=2026-11-22T22:35:53.690+05:30 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server loading model"
+common_memory_breakdown_print: | memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - CUDA0 (RTX 3060)   | 12287 = 11255 + (5374 =  4168 +     896 +     310) +       -4341 |
+common_memory_breakdown_print: |   - Host               |                   380 =   292 +       0 +      88                |
+common_params_fit_impl: projected to use 5374 MiB of device memory vs. 11255 MiB of free device memory
+common_params_fit_impl: will leave 5880 >= 1024 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.25 seconds
+llama_model_loader: loaded meta data with 34 key-value pairs and 339 tensors from C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 7B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+llama_model_loader: - kv   5:                         general.size_label str              = 7B
+llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-7...
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 7B
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-7B
+llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv  14:                          qwen2.block_count u32              = 28
+llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 3584
+llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 18944
+llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 28
+llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 4
+llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  22:                          general.file_type u32              = 15
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  141 tensors
+llama_model_loader: - type q4_K:  169 tensors
+llama_model_loader: - type q6_K:   29 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 4.36 GiB (4.91 BPW) 
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 3060) (0000:01:00.0) - 11255 MiB free
+load: 0 unused tokens
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 128247 ('</s>')
+load:   - 151643 ('<|endoftext|>')
+load:   - 151645 ('<|im_end|>')
+load:   - 151662 ('<|fim_pad|>')
+load:   - 151663 ('<|repo_name|>')
+load:   - 151664 ('<|file_sep|>')
+load: special tokens cache size = 23
+load: token to piece cache size = 0.9310 MB
+print_info: arch                  = qwen2
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 32768
+print_info: n_embd_inp            = 3584
+print_info: n_embd                = 3584
+print_info: n_embd_out            = 3584
+print_info: n_layer               = 28
+print_info: n_layer_all           = 28
+print_info: n_head                = 28
+print_info: n_head_kv             = 4
+print_info: n_rot                 = 128
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 128
+print_info: n_embd_head_v         = 128
+print_info: n_gqa                 = 7
+print_info: n_embd_k_gqa          = 512
+print_info: n_embd_v_gqa          = 512
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 18944
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 1000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 32768
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 7B
+print_info: model params          = 7.62 B
+print_info: general.name          = Qwen2.5 7B Instruct
+print_info: vocab type            = BPE
+print_info: n_vocab               = 152064
+print_info: n_merges              = 151387
+print_info: BOS token             = 151643 '<|endoftext|>'
+print_info: EOS token             = 151645 '<|im_end|>'
+print_info: EOT token             = 151645 '<|im_end|>'
+print_info: PAD token             = 151643 '<|endoftext|>'
+print_info: LF token              = 198 'Ċ'
+print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+print_info: FIM MID token         = 151660 '<|fim_middle|>'
+print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+print_info: FIM REP token         = 151663 '<|repo_name|>'
+print_info: FIM SEP token         = 151664 '<|file_sep|>'
+print_info: EOG token             = 128247 '</s>'
+print_info: EOG token             = 151643 '<|endoftext|>'
+print_info: EOG token             = 151645 '<|im_end|>'
+print_info: EOG token             = 151662 '<|fim_pad|>'
+print_info: EOG token             = 151663 '<|repo_name|>'
+print_info: EOG token             = 151664 '<|file_sep|>'
+print_info: max token length      = 256
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 27 repeating layers to GPU
+load_tensors: offloaded 29/29 layers to GPU
+load_tensors:        CUDA0 model buffer size =  4168.09 MiB
+load_tensors:    CUDA_Host model buffer size =   292.36 MiB
+[GIN] 2026/11/22 - 22:36:03 | 200 |  19.79ms |       127.0.0.1 | GET      "/api/tags"
+cmn  common_init_: added </s> logit bias = -inf
+cmn  common_init_: added <|endoftext|> logit bias = -inf
+cmn  common_init_: added <|im_end|> logit bias = -inf
+cmn  common_init_: added <|fim_pad|> logit bias = -inf
+cmn  common_init_: added <|repo_name|> logit bias = -inf
+cmn  common_init_: added <|file_sep|> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 16384
+llama_context: n_ctx_seq             = 16384
+llama_context: n_batch               = 1024
+llama_context: n_ubatch              = 1024
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 1000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 1
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (16384) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     0.58 MiB
+llama_kv_cache:      CUDA0 KV buffer size =   896.00 MiB
+llama_kv_cache: size =  896.00 MiB ( 16384 cells,  28 layers,  1/1 seqs), K (f16):  448.00 MiB, V (f16):  448.00 MiB
+llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:      CUDA0 compute buffer size =   310.03 MiB
+sched_reserve:  CUDA_Host compute buffer size =    88.04 MiB
+sched_reserve: graph: nodes = 961, splits = 2, input objects = 4, input tensors = 9
+sched_reserve: reserve took 46.55 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 4
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+spec common_specu: no implementations specified for speculative decoding
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  server_run_i: model loaded
+srv  server_on_li: listening on http://127.0.0.1:50977
+srv  update_slots: all slots are idle
+time=2026-11-22T22:36:05.506+05:30 level=INFO source=llama_server.go:1418 msg="llama-server started in 12.07 seconds"
+time=2026-11-22T22:36:05.507+05:30 level=INFO source=images.go:431 msg="template selection" model=registry.ollama.ai/library/qwen2.5:7b selected=go_template renderer="" parser="" go_template="[completion tools]" chat_template="[tools completion]" harmony=null renderer_parser=null
+time=2026-11-22T22:36:05.507+05:30 level=INFO source=sched.go:775 msg="loaded runners" count=1
+time=2026-11-22T22:36:05.507+05:30 level=INFO source=llama_server.go:1351 msg="waiting for llama-server to start responding"
+time=2026-11-22T22:36:05.508+05:30 level=INFO source=llama_server.go:1418 msg="llama-server started in 12.07 seconds"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+srv  get_availabl: updating prompt cache
+srv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 16384 tokens, 8589934592 est)
+srv  get_availabl: prompt cache update took 0.01 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 6415
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 1024, memory_seq_rm [1024, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 2048, memory_seq_rm [2048, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 3072, memory_seq_rm [3072, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 4096, memory_seq_rm [4096, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 5120, memory_seq_rm [5120, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 6144, memory_seq_rm [6144, end)
+slot init_sampler: id  0 | task 0 | init sampler, took 0.67 ms, tokens: text = 6415, total = 6415
+slot print_timing: id  0 | task 0 | n_gen =    163, tg =  53.93 t/s, tg_3s =  54.27 t/s
+slot print_timing: id  0 | task 0 | prompt eval time =    3327.90 ms /  6415 tokens (    0.52 ms per token,  1927.64 tokens per second)
+slot print_timing: id  0 | task 0 |        eval time =    3878.66 ms /   210 tokens (   18.56 ms per token,    53.88 tokens per second)
+slot print_timing: id  0 | task 0 |       total time =    7206.56 ms /  6625 tokens
+slot print_timing: id  0 | task 0 |    graphs reused =        209
+slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 6624, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:36:12 | 200 |   20.21s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.039 (346/8973) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 6624, t_last = 19268086
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 6624, total state size = 362.326 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.052, f_sim = 0.039
+srv          load:    - prompt with length    6624, lcp =     346, f_keep = 0.052, f_sim = 0.039
+srv        update:  - cache state: 1 prompts, 362.326 MiB (limits: 8192.000 MiB, 16384 tokens, 149764 est)
+srv        update:    - prompt 00000214F4DCEDA0:    6624 tokens, checkpoints:  0,   362.326 MiB
+srv  get_availabl: prompt cache update took 256.28 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 217 | processing task, is_child = 0
+slot   operator(): id  0 | task 217 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 8973
+slot   operator(): id  0 | task 217 | cached n_tokens = 346, memory_seq_rm [346, end)
+slot   operator(): id  0 | task 217 | cached n_tokens = 1370, memory_seq_rm [1370, end)
+slot   operator(): id  0 | task 217 | cached n_tokens = 2394, memory_seq_rm [2394, end)
+slot   operator(): id  0 | task 217 | cached n_tokens = 3418, memory_seq_rm [3418, end)
+slot   operator(): id  0 | task 217 | cached n_tokens = 4442, memory_seq_rm [4442, end)
+slot   operator(): id  0 | task 217 | cached n_tokens = 5466, memory_seq_rm [5466, end)
+slot   operator(): id  0 | task 217 | cached n_tokens = 6490, memory_seq_rm [6490, end)
+slot   operator(): id  0 | task 217 | cached n_tokens = 7514, memory_seq_rm [7514, end)
+slot print_timing: id  0 | task 217 | prompt processing, n_tokens =   8192, progress = 0.95, t =   3.52 s / 2326.26 tokens per second
+slot   operator(): id  0 | task 217 | cached n_tokens = 8538, memory_seq_rm [8538, end)
+slot init_sampler: id  0 | task 217 | init sampler, took 0.94 ms, tokens: text = 8973, total = 8973
+slot print_timing: id  0 | task 217 | n_gen =    167, tg =  55.16 t/s, tg_3s =  55.49 t/s
+slot print_timing: id  0 | task 217 | prompt eval time =    4362.10 ms /  8627 tokens (    0.51 ms per token,  1977.72 tokens per second)
+slot print_timing: id  0 | task 217 |        eval time =    4132.20 ms /   229 tokens (   18.12 ms per token,    55.18 tokens per second)
+slot print_timing: id  0 | task 217 |       total time =    8494.30 ms /  8856 tokens
+slot print_timing: id  0 | task 217 |    graphs reused =        436
+slot print_timing: id  0 | task 217 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 217 | stop processing: n_tokens = 9201, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:36:21 | 200 |    8.78s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.040 (345/8625) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 9201, t_last = 28076454
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 9201, total state size = 503.286 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.037, f_sim = 0.040
+srv          load:    - prompt with length    6624, lcp =     345, f_keep = 0.052, f_sim = 0.040
+srv          load:    - prompt with length    9201, lcp =     345, f_keep = 0.037, f_sim = 0.040
+srv        update:  - cache state: 2 prompts, 865.612 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 00000214F4DCEDA0:    6624 tokens, checkpoints:  0,   362.326 MiB
+srv        update:    - prompt 00000214F4EC7C20:    9201 tokens, checkpoints:  0,   503.286 MiB
+srv  get_availabl: prompt cache update took 262.43 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 455 | processing task, is_child = 0
+slot   operator(): id  0 | task 455 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 8625
+slot   operator(): id  0 | task 455 | cached n_tokens = 345, memory_seq_rm [345, end)
+slot   operator(): id  0 | task 455 | cached n_tokens = 1369, memory_seq_rm [1369, end)
+slot   operator(): id  0 | task 455 | cached n_tokens = 2393, memory_seq_rm [2393, end)
+slot   operator(): id  0 | task 455 | cached n_tokens = 3417, memory_seq_rm [3417, end)
+slot   operator(): id  0 | task 455 | cached n_tokens = 4441, memory_seq_rm [4441, end)
+[GIN] 2026/11/22 - 22:36:23 | 200 |  21.66ms |       127.0.0.1 | GET      "/api/tags"
+slot   operator(): id  0 | task 455 | cached n_tokens = 5465, memory_seq_rm [5465, end)
+slot   operator(): id  0 | task 455 | cached n_tokens = 6489, memory_seq_rm [6489, end)
+slot   operator(): id  0 | task 455 | cached n_tokens = 7513, memory_seq_rm [7513, end)
+slot print_timing: id  0 | task 455 | prompt processing, n_tokens =   8192, progress = 0.99, t =   3.53 s / 2323.94 tokens per second
+slot   operator(): id  0 | task 455 | cached n_tokens = 8537, memory_seq_rm [8537, end)
+slot init_sampler: id  0 | task 455 | init sampler, took 0.94 ms, tokens: text = 8625, total = 8625
+slot print_timing: id  0 | task 455 | n_gen =    167, tg =  55.18 t/s, tg_3s =  55.51 t/s
+slot print_timing: id  0 | task 455 | prompt eval time =    4181.25 ms /  8280 tokens (    0.50 ms per token,  1980.27 tokens per second)
+slot print_timing: id  0 | task 455 |        eval time =    3679.42 ms /   202 tokens (   18.31 ms per token,    54.63 tokens per second)
+slot print_timing: id  0 | task 455 |       total time =    7860.67 ms /  8482 tokens
+slot print_timing: id  0 | task 455 |    graphs reused =        635
+slot print_timing: id  0 | task 455 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 455 | stop processing: n_tokens = 8826, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:36:29 | 200 |    8.16s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.050 (345/6869) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 8826, t_last = 36262873
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 8826, total state size = 482.774 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.039, f_sim = 0.050
+srv          load:    - prompt with length    6624, lcp =     345, f_keep = 0.052, f_sim = 0.050
+srv          load:    - prompt with length    9201, lcp =     345, f_keep = 0.037, f_sim = 0.050
+srv          load:    - prompt with length    8826, lcp =     345, f_keep = 0.039, f_sim = 0.050
+srv        update:  - cache state: 3 prompts, 1348.386 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 00000214F4DCEDA0:    6624 tokens, checkpoints:  0,   362.326 MiB
+srv        update:    - prompt 00000214F4EC7C20:    9201 tokens, checkpoints:  0,   503.286 MiB
+srv        update:    - prompt 00000214F4EC7CC0:    8826 tokens, checkpoints:  0,   482.774 MiB
+srv  get_availabl: prompt cache update took 247.83 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 666 | processing task, is_child = 0
+slot   operator(): id  0 | task 666 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 6869
+slot   operator(): id  0 | task 666 | cached n_tokens = 345, memory_seq_rm [345, end)
+slot   operator(): id  0 | task 666 | cached n_tokens = 1369, memory_seq_rm [1369, end)
+slot   operator(): id  0 | task 666 | cached n_tokens = 2393, memory_seq_rm [2393, end)
+slot   operator(): id  0 | task 666 | cached n_tokens = 3417, memory_seq_rm [3417, end)
+slot   operator(): id  0 | task 666 | cached n_tokens = 4441, memory_seq_rm [4441, end)
+slot   operator(): id  0 | task 666 | cached n_tokens = 5465, memory_seq_rm [5465, end)
+slot   operator(): id  0 | task 666 | cached n_tokens = 6489, memory_seq_rm [6489, end)
+slot init_sampler: id  0 | task 666 | init sampler, took 0.71 ms, tokens: text = 6869, total = 6869
+slot print_timing: id  0 | task 666 | n_gen =    171, tg =  56.36 t/s, tg_3s =  56.69 t/s
+slot print_timing: id  0 | task 666 | prompt eval time =    3204.29 ms /  6524 tokens (    0.49 ms per token,  2036.02 tokens per second)
+slot print_timing: id  0 | task 666 |        eval time =    3943.31 ms /   223 tokens (   17.76 ms per token,    56.30 tokens per second)
+slot print_timing: id  0 | task 666 |       total time =    7147.60 ms /  6747 tokens
+slot print_timing: id  0 | task 666 |    graphs reused =        855
+slot print_timing: id  0 | task 666 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 666 | stop processing: n_tokens = 7091, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:36:37 | 200 |    7.42s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.004 (6/1613) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 7091, t_last = 43701596
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 7091, total state size = 387.871 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    6624, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    9201, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    8826, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    7091, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv        update:  - cache state: 4 prompts, 1736.257 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 00000214F4DCEDA0:    6624 tokens, checkpoints:  0,   362.326 MiB
+srv        update:    - prompt 00000214F4EC7C20:    9201 tokens, checkpoints:  0,   503.286 MiB
+srv        update:    - prompt 00000214F4EC7CC0:    8826 tokens, checkpoints:  0,   482.774 MiB
+srv        update:    - prompt 00000214F4DCF0C0:    7091 tokens, checkpoints:  0,   387.871 MiB
+srv  get_availabl: prompt cache update took 265.55 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 896 | processing task, is_child = 0
+slot   operator(): id  0 | task 896 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 1613
+slot   operator(): id  0 | task 896 | cached n_tokens = 6, memory_seq_rm [6, end)
+slot   operator(): id  0 | task 896 | cached n_tokens = 1030, memory_seq_rm [1030, end)
+slot init_sampler: id  0 | task 896 | init sampler, took 0.17 ms, tokens: text = 1613, total = 1613
+slot print_timing: id  0 | task 896 | n_gen =    173, tg =  57.15 t/s, tg_3s =  57.48 t/s
+slot print_timing: id  0 | task 896 | prompt eval time =     803.94 ms /  1607 tokens (    0.50 ms per token,  1998.90 tokens per second)
+slot print_timing: id  0 | task 896 |        eval time =    3307.11 ms /   190 tokens (   17.50 ms per token,    57.15 tokens per second)
+slot print_timing: id  0 | task 896 |       total time =    4111.05 ms /  1797 tokens
+slot print_timing: id  0 | task 896 |    graphs reused =       1042
+slot print_timing: id  0 | task 896 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 896 | stop processing: n_tokens = 1802, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:36:41 | 200 |    4.39s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.165 (271/1647) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.165 (> 0.100 thold), f_keep = 0.150
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 1802, total state size = 98.568 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.150, f_sim = 0.165
+srv          load:    - prompt with length    6624, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    9201, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    8826, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    7091, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    1802, lcp =     271, f_keep = 0.150, f_sim = 0.165
+srv        update:  - cache state: 5 prompts, 1834.825 MiB (limits: 8192.000 MiB, 16384 tokens, 149764 est)
+srv        update:    - prompt 00000214F4DCEDA0:    6624 tokens, checkpoints:  0,   362.326 MiB
+srv        update:    - prompt 00000214F4EC7C20:    9201 tokens, checkpoints:  0,   503.286 MiB
+srv        update:    - prompt 00000214F4EC7CC0:    8826 tokens, checkpoints:  0,   482.774 MiB
+srv        update:    - prompt 00000214F4DCF0C0:    7091 tokens, checkpoints:  0,   387.871 MiB
+srv        update:    - prompt 00000214F4EC7860:    1802 tokens, checkpoints:  0,    98.568 MiB
+srv  get_availabl: prompt cache update took 73.34 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 1088 | processing task, is_child = 0
+slot   operator(): id  0 | task 1088 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 1647
+slot   operator(): id  0 | task 1088 | cached n_tokens = 271, memory_seq_rm [271, end)
+slot   operator(): id  0 | task 1088 | cached n_tokens = 1295, memory_seq_rm [1295, end)
+slot init_sampler: id  0 | task 1088 | init sampler, took 0.19 ms, tokens: text = 1647, total = 1647
+[GIN] 2026/11/22 - 22:36:43 | 200 |   20.9ms |       127.0.0.1 | GET      "/api/tags"
+slot print_timing: id  0 | task 1088 | n_gen =    171, tg =  56.52 t/s, tg_3s =  56.86 t/s
+slot print_timing: id  0 | task 1088 | prompt eval time =     703.25 ms /  1376 tokens (    0.51 ms per token,  1956.64 tokens per second)
+slot print_timing: id  0 | task 1088 |        eval time =    3801.87 ms /   216 tokens (   17.68 ms per token,    56.55 tokens per second)
+slot print_timing: id  0 | task 1088 |       total time =    4505.12 ms /  1592 tokens
+slot print_timing: id  0 | task 1088 |    graphs reused =       1255
+slot print_timing: id  0 | task 1088 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 1088 | stop processing: n_tokens = 1862, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:36:46 | 200 |    4.59s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.265 (437/1646) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.265 (> 0.100 thold), f_keep = 0.235
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 1862, total state size = 101.850 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.235, f_sim = 0.265
+srv          load:    - prompt with length    6624, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    9201, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    8826, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    7091, lcp =       6, f_keep = 0.001, f_sim = 0.004
+srv          load:    - prompt with length    1802, lcp =     271, f_keep = 0.150, f_sim = 0.165
+srv          load:    - prompt with length    1862, lcp =     437, f_keep = 0.235, f_sim = 0.265
+srv        update:  - cache state: 6 prompts, 1936.675 MiB (limits: 8192.000 MiB, 16384 tokens, 149764 est)
+srv        update:    - prompt 00000214F4DCEDA0:    6624 tokens, checkpoints:  0,   362.326 MiB
+srv        update:    - prompt 00000214F4EC7C20:    9201 tokens, checkpoints:  0,   503.286 MiB
+srv        update:    - prompt 00000214F4EC7CC0:    8826 tokens, checkpoints:  0,   482.774 MiB
+srv        update:    - prompt 00000214F4DCF0C0:    7091 tokens, checkpoints:  0,   387.871 MiB
+srv        update:    - prompt 00000214F4EC7860:    1802 tokens, checkpoints:  0,    98.568 MiB
+srv        update:    - prompt 00000214F4EC7680:    1862 tokens, checkpoints:  0,   101.850 MiB
+srv  get_availabl: prompt cache update took 63.90 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 1306 | processing task, is_child = 0
+slot   operator(): id  0 | task 1306 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 1646
+slot   operator(): id  0 | task 1306 | cached n_tokens = 437, memory_seq_rm [437, end)
+slot   operator(): id  0 | task 1306 | cached n_tokens = 1461, memory_seq_rm [1461, end)
+slot init_sampler: id  0 | task 1306 | init sampler, took 0.18 ms, tokens: text = 1646, total = 1646
+slot print_timing: id  0 | task 1306 | n_gen =    172, tg =  56.98 t/s, tg_3s =  57.32 t/s
+slot print_timing: id  0 | task 1306 | prompt eval time =     613.50 ms /  1209 tokens (    0.51 ms per token,  1970.66 tokens per second)
+slot print_timing: id  0 | task 1306 |        eval time =    3839.70 ms /   220 tokens (   17.53 ms per token,    57.04 tokens per second)
+slot print_timing: id  0 | task 1306 |       total time =    4453.20 ms /  1429 tokens
+slot print_timing: id  0 | task 1306 |    graphs reused =       1472
+slot print_timing: id  0 | task 1306 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 1306 | stop processing: n_tokens = 1865, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 22:36:50 | 200 |    4.53s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/22 - 22:37:03 | 200 |  72.52ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:37:23 | 200 | 100.79ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:37:43 | 200 |   55.3ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:38:03 | 200 |  36.83ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:38:23 | 200 |  27.15ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:38:43 | 200 |  21.77ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:39:03 | 200 |  25.16ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:39:23 | 200 |  18.51ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:39:43 | 200 |  22.38ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:40:03 | 200 |  22.43ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:40:23 | 200 |  21.46ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:40:43 | 200 |  21.87ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:41:03 | 200 |  18.81ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:41:23 | 200 |  96.38ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:41:44 | 200 |  20.33ms |       127.0.0.1 | GET      "/api/tags"
+time=2026-11-22T22:41:54.278+05:30 level=WARN source=runner.go:584 msg="llama-server GPU discovery watchdog timed out" OLLAMA_LIBRARY_PATH="[C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13]" extra_envs=map[CUDA_VISIBLE_DEVICES:0] error="context deadline exceeded"
+time=2026-11-22T22:41:54.279+05:30 level=INFO source=runner.go:522 msg="failure during llama-server GPU discovery" OLLAMA_LIBRARY_PATH="[C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13]" extra_envs=map[CUDA_VISIBLE_DEVICES:0] error="context deadline exceeded" detail=""
+time=2026-11-22T22:41:54.279+05:30 level=WARN source=runner.go:364 msg="unable to refresh free memory, using old values"
+time=2026-11-22T22:41:54.281+05:30 level=WARN source=llama_server.go:130 msg="llama-server discovery: timed out waiting for server startup" error="context deadline exceeded" libDirs="[C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13]" lines_captured=1
+time=2026-11-22T22:41:55.779+05:30 level=WARN source=runner.go:584 msg="llama-server GPU discovery watchdog timed out" OLLAMA_LIBRARY_PATH="[C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13]" extra_envs=map[CUDA_VISIBLE_DEVICES:0] error="context deadline exceeded"
+time=2026-11-22T22:41:55.779+05:30 level=INFO source=runner.go:522 msg="failure during llama-server GPU discovery" OLLAMA_LIBRARY_PATH="[C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13]" extra_envs=map[CUDA_VISIBLE_DEVICES:0] error="context deadline exceeded" detail=""
+time=2026-11-22T22:41:55.779+05:30 level=WARN source=runner.go:364 msg="unable to refresh free memory, using old values"
+time=2026-11-22T22:41:55.779+05:30 level=WARN source=runner.go:584 msg="llama-server GPU discovery watchdog timed out" OLLAMA_LIBRARY_PATH="[C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13]" extra_envs=map[CUDA_VISIBLE_DEVICES:0] error="context deadline exceeded"
+time=2026-11-22T22:41:55.779+05:30 level=INFO source=runner.go:522 msg="failure during llama-server GPU discovery" OLLAMA_LIBRARY_PATH="[C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13]" extra_envs=map[CUDA_VISIBLE_DEVICES:0] error="context deadline exceeded" detail=""
+time=2026-11-22T22:41:55.779+05:30 level=WARN source=runner.go:364 msg="unable to refresh free memory, using old values"
+time=2026-11-22T22:41:55.781+05:30 level=WARN source=llama_server.go:130 msg="llama-server discovery: timed out waiting for server startup" error="context deadline exceeded" libDirs="[C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13]" lines_captured=2
+[GIN] 2026/11/22 - 22:42:04 | 200 |  18.77ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:42:23 | 200 |  46.77ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:42:43 | 200 |  19.41ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:43:03 | 200 |  31.06ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:43:23 | 200 |  21.98ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:43:43 | 200 |  20.41ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:44:03 | 200 |  17.19ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:44:23 | 200 |  70.96ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 22:44:43 | 200 |  18.78ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:09:54 | 200 |  88.36ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:10:26 | 200 |  22.63ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:10:29 | 200 |  21.72ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:11:15 | 200 |  19.53ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:12:15 | 200 |  25.23ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:12:23 | 200 |  21.01ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:12:43 | 200 |  60.15ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:13:03 | 200 |  26.89ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:13:23 | 200 |  21.87ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:13:43 | 200 |  49.22ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:14:03 | 200 |  27.86ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:14:23 | 200 |  52.82ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:14:44 | 200 |  78.64ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:15:04 | 200 |  35.13ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:15:24 | 200 |  30.75ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:16:15 | 200 |  22.81ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:17:15 | 200 |  34.75ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:17:51 | 200 |  33.05ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:18:03 | 200 |  28.05ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:18:24 | 200 |  19.09ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:18:44 | 200 |  27.38ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:19:04 | 200 |  27.43ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:19:24 | 200 |  38.83ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:19:44 | 200 |   37.5ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:20:04 | 200 |  37.23ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:20:24 | 200 |  44.93ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:21:15 | 200 |  37.76ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:22:15 | 200 |  43.99ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:23:15 | 200 |  47.46ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:24:15 | 200 |  35.62ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:25:15 | 200 |  47.54ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:26:15 | 200 |  28.92ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:27:15 | 200 |  32.57ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:28:15 | 200 |  27.21ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:29:15 | 200 |  30.18ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:30:15 | 200 |  28.25ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:31:15 | 200 |  19.07ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:32:15 | 200 |  26.39ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:33:15 | 200 |  33.92ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:34:15 | 200 |  28.67ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:35:15 | 200 |  32.99ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:36:15 | 200 |  28.47ms |       127.0.0.1 | GET      "/api/tags"
+time=2026-11-22T23:36:25.803+05:30 level=WARN source=runner.go:584 msg="llama-server GPU discovery watchdog timed out" OLLAMA_LIBRARY_PATH="[C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13]" extra_envs=map[CUDA_VISIBLE_DEVICES:0] error="context deadline exceeded"
+time=2026-11-22T23:36:25.803+05:30 level=INFO source=runner.go:522 msg="failure during llama-server GPU discovery" OLLAMA_LIBRARY_PATH="[C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13]" extra_envs=map[CUDA_VISIBLE_DEVICES:0] error="context deadline exceeded" detail=""
+time=2026-11-22T23:36:25.803+05:30 level=WARN source=runner.go:364 msg="unable to refresh free memory, using old values"
+time=2026-11-22T23:36:25.907+05:30 level=INFO source=sched.go:1176 msg="disabling mmap for llama-server load by default" model=C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 reason=windows_cuda
+time=2026-11-22T23:36:25.907+05:30 level=INFO source=server.go:107 msg="using llama-server for model" model=C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730
+time=2026-11-22T23:36:25.912+05:30 level=INFO source=llama_server.go:467 msg="starting llama-server" cmd="C:\\Users\\kaj88\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model C:\\Users\\kaj88\\.ollama\\models\\blobs\\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 --port 59586 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+time=2026-11-22T23:36:25.918+05:30 level=INFO source=sched.go:651 msg="system memory" total="15.9 GiB" free="4.9 GiB" free_swap="5.5 GiB"
+time=2026-11-22T23:36:25.918+05:30 level=INFO source=sched.go:658 msg="gpu memory" id=0 library=CUDA available="5.3 GiB" free="5.7 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-11-22T23:36:25.918+05:30 level=INFO source=llama_server.go:1098 msg="loading model via llama-server" model=C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730
+time=2026-11-22T23:36:25.918+05:30 level=INFO source=llama_server.go:1351 msg="waiting for llama-server to start responding"
+time=2026-11-22T23:36:25.918+05:30 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server error"
+srv  llama_server: initializing ...
+load_backend: loaded CPU backend from C:\Users\kaj88\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-haswell.dll
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 12287 MiB):
+  Device 0: NVIDIA GeForce RTX 3060, compute capability 8.6, VMM: yes, VRAM: 12287 MiB
+load_backend: loaded CUDA backend from C:\Users\kaj88\AppData\Local\Programs\Ollama\lib\ollama\cuda_v13\ggml-cuda.dll
+cmn  common_param: common_params_print_info: build 1 (6c01da627) with Clang 18.1.8 for Windows AMD64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - CPU     : Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz (16314 MiB, 4809 MiB free)
+cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 3060 (12287 MiB, 11255 MiB free)
+cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,890,1000,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | 
+srv  init_listene: The UI is disabled
+srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv          init: using 7 threads for HTTP server
+srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+srv    load_model: loading model 'C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730'
+srv    load_model: local path 'C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730'
+cmn  common_fit_a: fitting params to device memory ...
+cmn  common_fit_a: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+time=2026-11-22T23:36:26.423+05:30 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server loading model"
+common_memory_breakdown_print: | memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - CUDA0 (RTX 3060)   | 12287 = 11255 + (5219 =  4168 +     896 +     155) +       -4186 |
+common_memory_breakdown_print: |   - Host               |                   336 =   292 +       0 +      44                |
+common_params_fit_impl: projected to use 5219 MiB of device memory vs. 11255 MiB of free device memory
+common_params_fit_impl: will leave 6035 >= 1024 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.29 seconds
+llama_model_loader: loaded meta data with 34 key-value pairs and 339 tensors from C:\Users\kaj88\.ollama\models\blobs\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 7B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+llama_model_loader: - kv   5:                         general.size_label str              = 7B
+llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-7...
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 7B
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-7B
+llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv  14:                          qwen2.block_count u32              = 28
+llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 3584
+llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 18944
+llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 28
+llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 4
+llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  22:                          general.file_type u32              = 15
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  141 tensors
+llama_model_loader: - type q4_K:  169 tensors
+llama_model_loader: - type q6_K:   29 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 4.36 GiB (4.91 BPW) 
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 3060) (0000:01:00.0) - 11255 MiB free
+load: 0 unused tokens
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 128247 ('</s>')
+load:   - 151643 ('<|endoftext|>')
+load:   - 151645 ('<|im_end|>')
+load:   - 151662 ('<|fim_pad|>')
+load:   - 151663 ('<|repo_name|>')
+load:   - 151664 ('<|file_sep|>')
+load: special tokens cache size = 23
+load: token to piece cache size = 0.9310 MB
+print_info: arch                  = qwen2
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 32768
+print_info: n_embd_inp            = 3584
+print_info: n_embd                = 3584
+print_info: n_embd_out            = 3584
+print_info: n_layer               = 28
+print_info: n_layer_all           = 28
+print_info: n_head                = 28
+print_info: n_head_kv             = 4
+print_info: n_rot                 = 128
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 128
+print_info: n_embd_head_v         = 128
+print_info: n_gqa                 = 7
+print_info: n_embd_k_gqa          = 512
+print_info: n_embd_v_gqa          = 512
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 18944
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 1000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 32768
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 7B
+print_info: model params          = 7.62 B
+print_info: general.name          = Qwen2.5 7B Instruct
+print_info: vocab type            = BPE
+print_info: n_vocab               = 152064
+print_info: n_merges              = 151387
+print_info: BOS token             = 151643 '<|endoftext|>'
+print_info: EOS token             = 151645 '<|im_end|>'
+print_info: EOT token             = 151645 '<|im_end|>'
+print_info: PAD token             = 151643 '<|endoftext|>'
+print_info: LF token              = 198 'Ċ'
+print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+print_info: FIM MID token         = 151660 '<|fim_middle|>'
+print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+print_info: FIM REP token         = 151663 '<|repo_name|>'
+print_info: FIM SEP token         = 151664 '<|file_sep|>'
+print_info: EOG token             = 128247 '</s>'
+print_info: EOG token             = 151643 '<|endoftext|>'
+print_info: EOG token             = 151645 '<|im_end|>'
+print_info: EOG token             = 151662 '<|fim_pad|>'
+print_info: EOG token             = 151663 '<|repo_name|>'
+print_info: EOG token             = 151664 '<|file_sep|>'
+print_info: max token length      = 256
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 27 repeating layers to GPU
+load_tensors: offloaded 29/29 layers to GPU
+load_tensors:        CUDA0 model buffer size =  4168.09 MiB
+load_tensors:    CUDA_Host model buffer size =   292.36 MiB
+cmn  common_init_: added </s> logit bias = -inf
+cmn  common_init_: added <|endoftext|> logit bias = -inf
+cmn  common_init_: added <|im_end|> logit bias = -inf
+cmn  common_init_: added <|fim_pad|> logit bias = -inf
+cmn  common_init_: added <|repo_name|> logit bias = -inf
+cmn  common_init_: added <|file_sep|> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 16384
+llama_context: n_ctx_seq             = 16384
+llama_context: n_batch               = 512
+llama_context: n_ubatch              = 512
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 1000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 1
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (16384) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     0.58 MiB
+llama_kv_cache:      CUDA0 KV buffer size =   896.00 MiB
+llama_kv_cache: size =  896.00 MiB ( 16384 cells,  28 layers,  1/1 seqs), K (f16):  448.00 MiB, V (f16):  448.00 MiB
+llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:      CUDA0 compute buffer size =   155.01 MiB
+sched_reserve:  CUDA_Host compute buffer size =    44.02 MiB
+sched_reserve: graph: nodes = 961, splits = 2, input objects = 4, input tensors = 9
+sched_reserve: reserve took 24.47 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 4
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+spec common_specu: no implementations specified for speculative decoding
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  server_run_i: model loaded
+srv  server_on_li: listening on http://127.0.0.1:59586
+srv  update_slots: all slots are idle
+time=2026-11-22T23:36:38.740+05:30 level=INFO source=llama_server.go:1418 msg="llama-server started in 12.82 seconds"
+time=2026-11-22T23:36:38.740+05:30 level=INFO source=images.go:431 msg="template selection" model=registry.ollama.ai/library/qwen2.5:7b selected=go_template renderer="" parser="" go_template="[completion tools]" chat_template="[tools completion]" harmony=null renderer_parser=null
+time=2026-11-22T23:36:38.740+05:30 level=INFO source=sched.go:775 msg="loaded runners" count=1
+time=2026-11-22T23:36:38.740+05:30 level=INFO source=llama_server.go:1351 msg="waiting for llama-server to start responding"
+time=2026-11-22T23:36:38.741+05:30 level=INFO source=llama_server.go:1418 msg="llama-server started in 12.82 seconds"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+srv  get_availabl: updating prompt cache
+srv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 16384 tokens, 8589934592 est)
+srv  get_availabl: prompt cache update took 0.49 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 8165
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 512, memory_seq_rm [512, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 1024, memory_seq_rm [1024, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 1536, memory_seq_rm [1536, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 2048, memory_seq_rm [2048, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 2560, memory_seq_rm [2560, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 3072, memory_seq_rm [3072, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 3584, memory_seq_rm [3584, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 4096, memory_seq_rm [4096, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 4608, memory_seq_rm [4608, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 5120, memory_seq_rm [5120, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 5632, memory_seq_rm [5632, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 6144, memory_seq_rm [6144, end)
+slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6656, progress = 0.82, t =   3.11 s / 2141.91 tokens per second
+slot   operator(): id  0 | task 0 | cached n_tokens = 6656, memory_seq_rm [6656, end)
+slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7168, progress = 0.88, t =   3.38 s / 2118.78 tokens per second
+slot   operator(): id  0 | task 0 | cached n_tokens = 7168, memory_seq_rm [7168, end)
+slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7680, progress = 0.94, t =   3.66 s / 2099.54 tokens per second
+slot   operator(): id  0 | task 0 | cached n_tokens = 7680, memory_seq_rm [7680, end)
+slot init_sampler: id  0 | task 0 | init sampler, took 0.98 ms, tokens: text = 8165, total = 8165
+slot print_timing: id  0 | task 0 | n_gen =    168, tg =  55.61 t/s, tg_3s =  55.94 t/s
+slot print_timing: id  0 | task 0 | prompt eval time =    4236.82 ms /  8165 tokens (    0.52 ms per token,  1927.15 tokens per second)
+slot print_timing: id  0 | task 0 |        eval time =    3785.81 ms /   212 tokens (   17.94 ms per token,    55.73 tokens per second)
+slot print_timing: id  0 | task 0 |       total time =    8022.63 ms /  8377 tokens
+slot print_timing: id  0 | task 0 |    graphs reused =        210
+slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 8376, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 23:36:46 | 200 |   23.99s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.044 (346/7927) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 8376, t_last = 20817970
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 8376, total state size = 458.159 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.041, f_sim = 0.044
+srv          load:    - prompt with length    8376, lcp =     346, f_keep = 0.041, f_sim = 0.044
+srv        update:  - cache state: 1 prompts, 458.159 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 000002A26C6DCA50:    8376 tokens, checkpoints:  0,   458.159 MiB
+srv  get_availabl: prompt cache update took 220.72 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 228 | processing task, is_child = 0
+slot   operator(): id  0 | task 228 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 7927
+slot   operator(): id  0 | task 228 | cached n_tokens = 346, memory_seq_rm [346, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 858, memory_seq_rm [858, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 1370, memory_seq_rm [1370, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 1882, memory_seq_rm [1882, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 2394, memory_seq_rm [2394, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 2906, memory_seq_rm [2906, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 3418, memory_seq_rm [3418, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 3930, memory_seq_rm [3930, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 4442, memory_seq_rm [4442, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 4954, memory_seq_rm [4954, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 5466, memory_seq_rm [5466, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 5978, memory_seq_rm [5978, end)
+slot   operator(): id  0 | task 228 | cached n_tokens = 6490, memory_seq_rm [6490, end)
+slot print_timing: id  0 | task 228 | prompt processing, n_tokens =   6656, progress = 0.88, t =   3.00 s / 2217.94 tokens per second
+slot   operator(): id  0 | task 228 | cached n_tokens = 7002, memory_seq_rm [7002, end)
+slot print_timing: id  0 | task 228 | prompt processing, n_tokens =   7168, progress = 0.95, t =   3.28 s / 2186.73 tokens per second
+slot   operator(): id  0 | task 228 | cached n_tokens = 7514, memory_seq_rm [7514, end)
+slot init_sampler: id  0 | task 228 | init sampler, took 0.82 ms, tokens: text = 7927, total = 7927
+slot print_timing: id  0 | task 228 | n_gen =    171, tg =  56.38 t/s, tg_3s =  56.71 t/s
+slot print_timing: id  0 | task 228 | prompt eval time =    3828.44 ms /  7581 tokens (    0.51 ms per token,  1980.18 tokens per second)
+slot print_timing: id  0 | task 228 |        eval time =    3774.68 ms /   214 tokens (   17.72 ms per token,    56.43 tokens per second)
+slot print_timing: id  0 | task 228 |       total time =    7603.12 ms /  7795 tokens
+slot print_timing: id  0 | task 228 |    graphs reused =        421
+slot print_timing: id  0 | task 228 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 228 | stop processing: n_tokens = 8140, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 23:36:54 | 200 |    7.85s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.038 (345/9148) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 8140, t_last = 28696771
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 8140, total state size = 445.250 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.042, f_sim = 0.038
+srv          load:    - prompt with length    8376, lcp =     345, f_keep = 0.041, f_sim = 0.038
+srv          load:    - prompt with length    8140, lcp =     345, f_keep = 0.042, f_sim = 0.038
+srv        update:  - cache state: 2 prompts, 903.409 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 000002A26C6DCA50:    8376 tokens, checkpoints:  0,   458.159 MiB
+srv        update:    - prompt 000002A26C8714F0:    8140 tokens, checkpoints:  0,   445.250 MiB
+srv  get_availabl: prompt cache update took 244.91 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 457 | processing task, is_child = 0
+slot   operator(): id  0 | task 457 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 9148
+slot   operator(): id  0 | task 457 | cached n_tokens = 345, memory_seq_rm [345, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 857, memory_seq_rm [857, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 1369, memory_seq_rm [1369, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 1881, memory_seq_rm [1881, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 2393, memory_seq_rm [2393, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 2905, memory_seq_rm [2905, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 3417, memory_seq_rm [3417, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 3929, memory_seq_rm [3929, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 4441, memory_seq_rm [4441, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 4953, memory_seq_rm [4953, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 5465, memory_seq_rm [5465, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 5977, memory_seq_rm [5977, end)
+slot   operator(): id  0 | task 457 | cached n_tokens = 6489, memory_seq_rm [6489, end)
+slot print_timing: id  0 | task 457 | prompt processing, n_tokens =   6656, progress = 0.77, t =   3.11 s / 2142.82 tokens per second
+slot   operator(): id  0 | task 457 | cached n_tokens = 7001, memory_seq_rm [7001, end)
+slot print_timing: id  0 | task 457 | prompt processing, n_tokens =   7168, progress = 0.82, t =   3.39 s / 2112.48 tokens per second
+slot   operator(): id  0 | task 457 | cached n_tokens = 7513, memory_seq_rm [7513, end)
+slot print_timing: id  0 | task 457 | prompt processing, n_tokens =   7680, progress = 0.88, t =   3.69 s / 2083.95 tokens per second
+slot   operator(): id  0 | task 457 | cached n_tokens = 8025, memory_seq_rm [8025, end)
+slot print_timing: id  0 | task 457 | prompt processing, n_tokens =   8192, progress = 0.93, t =   3.98 s / 2056.90 tokens per second
+slot   operator(): id  0 | task 457 | cached n_tokens = 8537, memory_seq_rm [8537, end)
+slot print_timing: id  0 | task 457 | prompt processing, n_tokens =   8704, progress = 0.99, t =   4.29 s / 2029.50 tokens per second
+slot   operator(): id  0 | task 457 | cached n_tokens = 9049, memory_seq_rm [9049, end)
+slot init_sampler: id  0 | task 457 | init sampler, took 0.96 ms, tokens: text = 9148, total = 9148
+slot print_timing: id  0 | task 457 | prompt eval time =    4682.63 ms /  8803 tokens (    0.53 ms per token,  1879.93 tokens per second)
+slot print_timing: id  0 | task 457 |        eval time =    2077.73 ms /   111 tokens (   18.89 ms per token,    52.94 tokens per second)
+slot print_timing: id  0 | task 457 |       total time =    6760.36 ms /  8914 tokens
+slot print_timing: id  0 | task 457 |    graphs reused =        529
+slot print_timing: id  0 | task 457 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 457 | stop processing: n_tokens = 9258, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 23:37:02 | 200 |    7.04s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.049 (345/7064) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 9258, t_last = 36295662
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 9258, total state size = 506.403 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.037, f_sim = 0.049
+srv          load:    - prompt with length    8376, lcp =     345, f_keep = 0.041, f_sim = 0.049
+srv          load:    - prompt with length    8140, lcp =     345, f_keep = 0.042, f_sim = 0.049
+srv          load:    - prompt with length    9258, lcp =     345, f_keep = 0.037, f_sim = 0.049
+srv        update:  - cache state: 3 prompts, 1409.813 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 000002A26C6DCA50:    8376 tokens, checkpoints:  0,   458.159 MiB
+srv        update:    - prompt 000002A26C8714F0:    8140 tokens, checkpoints:  0,   445.250 MiB
+srv        update:    - prompt 000002A26C871B30:    9258 tokens, checkpoints:  0,   506.403 MiB
+srv  get_availabl: prompt cache update took 258.30 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 586 | processing task, is_child = 0
+slot   operator(): id  0 | task 586 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 7064
+slot   operator(): id  0 | task 586 | cached n_tokens = 345, memory_seq_rm [345, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 857, memory_seq_rm [857, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 1369, memory_seq_rm [1369, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 1881, memory_seq_rm [1881, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 2393, memory_seq_rm [2393, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 2905, memory_seq_rm [2905, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 3417, memory_seq_rm [3417, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 3929, memory_seq_rm [3929, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 4441, memory_seq_rm [4441, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 4953, memory_seq_rm [4953, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 5465, memory_seq_rm [5465, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 5977, memory_seq_rm [5977, end)
+slot   operator(): id  0 | task 586 | cached n_tokens = 6489, memory_seq_rm [6489, end)
+slot print_timing: id  0 | task 586 | prompt processing, n_tokens =   6656, progress = 0.99, t =   3.04 s / 2186.11 tokens per second
+slot   operator(): id  0 | task 586 | cached n_tokens = 7001, memory_seq_rm [7001, end)
+slot init_sampler: id  0 | task 586 | init sampler, took 0.73 ms, tokens: text = 7064, total = 7064
+slot print_timing: id  0 | task 586 | n_gen =    184, tg =  60.96 t/s, tg_3s =  61.30 t/s
+slot print_timing: id  0 | task 586 | prompt eval time =    3368.34 ms /  6719 tokens (    0.50 ms per token,  1994.75 tokens per second)
+slot print_timing: id  0 | task 586 |        eval time =    3132.90 ms /   192 tokens (   16.40 ms per token,    60.97 tokens per second)
+slot print_timing: id  0 | task 586 |       total time =    6501.24 ms /  6911 tokens
+slot print_timing: id  0 | task 586 |    graphs reused =        718
+slot print_timing: id  0 | task 586 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 586 | stop processing: n_tokens = 7255, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 23:37:09 | 200 |    6.78s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.002 (6/3020) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 7255, t_last = 43656529
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 7255, total state size = 396.842 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    8376, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    8140, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    9258, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    7255, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv        update:  - cache state: 4 prompts, 1806.654 MiB (limits: 8192.000 MiB, 16384 tokens, 149765 est)
+srv        update:    - prompt 000002A26C6DCA50:    8376 tokens, checkpoints:  0,   458.159 MiB
+srv        update:    - prompt 000002A26C8714F0:    8140 tokens, checkpoints:  0,   445.250 MiB
+srv        update:    - prompt 000002A26C871B30:    9258 tokens, checkpoints:  0,   506.403 MiB
+srv        update:    - prompt 000002A26C8716D0:    7255 tokens, checkpoints:  0,   396.842 MiB
+srv  get_availabl: prompt cache update took 182.57 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 792 | processing task, is_child = 0
+slot   operator(): id  0 | task 792 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 3020
+slot   operator(): id  0 | task 792 | cached n_tokens = 6, memory_seq_rm [6, end)
+slot   operator(): id  0 | task 792 | cached n_tokens = 518, memory_seq_rm [518, end)
+slot   operator(): id  0 | task 792 | cached n_tokens = 1030, memory_seq_rm [1030, end)
+slot   operator(): id  0 | task 792 | cached n_tokens = 1542, memory_seq_rm [1542, end)
+slot   operator(): id  0 | task 792 | cached n_tokens = 2054, memory_seq_rm [2054, end)
+slot   operator(): id  0 | task 792 | cached n_tokens = 2566, memory_seq_rm [2566, end)
+slot init_sampler: id  0 | task 792 | init sampler, took 0.31 ms, tokens: text = 3020, total = 3020
+slot print_timing: id  0 | task 792 | n_gen =    192, tg =  63.47 t/s, tg_3s =  63.80 t/s
+[GIN] 2026/11/22 - 23:37:15 | 200 |  25.01ms |       127.0.0.1 | GET      "/api/tags"
+slot print_timing: id  0 | task 792 | n_gen =    383, tg =  63.46 t/s, tg_3s =  63.45 t/s
+slot print_timing: id  0 | task 792 | prompt eval time =    1354.26 ms /  3014 tokens (    0.45 ms per token,  2225.57 tokens per second)
+slot print_timing: id  0 | task 792 |        eval time =    6316.50 ms /   402 tokens (   15.75 ms per token,    63.48 tokens per second)
+slot print_timing: id  0 | task 792 |       total time =    7670.76 ms /  3416 tokens
+slot print_timing: id  0 | task 792 |    graphs reused =       1116
+slot print_timing: id  0 | task 792 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 792 | stop processing: n_tokens = 3421, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 23:37:17 | 200 |    7.86s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.091 (271/2992) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 3421, t_last = 51564276
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 3421, total state size = 187.126 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.079, f_sim = 0.091
+srv          load:    - prompt with length    8376, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    8140, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    9258, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    7255, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    3421, lcp =     271, f_keep = 0.079, f_sim = 0.091
+srv        update:  - cache state: 5 prompts, 1993.780 MiB (limits: 8192.000 MiB, 16384 tokens, 149764 est)
+srv        update:    - prompt 000002A26C6DCA50:    8376 tokens, checkpoints:  0,   458.159 MiB
+srv        update:    - prompt 000002A26C8714F0:    8140 tokens, checkpoints:  0,   445.250 MiB
+srv        update:    - prompt 000002A26C871B30:    9258 tokens, checkpoints:  0,   506.403 MiB
+srv        update:    - prompt 000002A26C8716D0:    7255 tokens, checkpoints:  0,   396.842 MiB
+srv        update:    - prompt 000002A15A431730:    3421 tokens, checkpoints:  0,   187.126 MiB
+srv  get_availabl: prompt cache update took 104.05 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 1200 | processing task, is_child = 0
+slot   operator(): id  0 | task 1200 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 2992
+slot   operator(): id  0 | task 1200 | cached n_tokens = 271, memory_seq_rm [271, end)
+slot   operator(): id  0 | task 1200 | cached n_tokens = 783, memory_seq_rm [783, end)
+slot   operator(): id  0 | task 1200 | cached n_tokens = 1295, memory_seq_rm [1295, end)
+slot   operator(): id  0 | task 1200 | cached n_tokens = 1807, memory_seq_rm [1807, end)
+slot   operator(): id  0 | task 1200 | cached n_tokens = 2319, memory_seq_rm [2319, end)
+slot   operator(): id  0 | task 1200 | cached n_tokens = 2831, memory_seq_rm [2831, end)
+slot init_sampler: id  0 | task 1200 | init sampler, took 0.31 ms, tokens: text = 2992, total = 2992
+slot print_timing: id  0 | task 1200 | n_gen =    192, tg =  63.53 t/s, tg_3s =  63.86 t/s
+slot print_timing: id  0 | task 1200 | n_gen =    384, tg =  63.64 t/s, tg_3s =  63.74 t/s
+slot print_timing: id  0 | task 1200 | prompt eval time =    1231.03 ms /  2721 tokens (    0.45 ms per token,  2210.34 tokens per second)
+[GIN] 2026/11/22 - 23:37:25 | 200 |    7.73s |       127.0.0.1 | POST     "/api/chat"
+slot print_timing: id  0 | task 1200 |        eval time =    6380.38 ms /   407 tokens (   15.72 ms per token,    63.63 tokens per second)
+slot print_timing: id  0 | task 1200 |       total time =    7611.41 ms /  3128 tokens
+slot print_timing: id  0 | task 1200 |    graphs reused =       1519
+slot print_timing: id  0 | task 1200 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 1200 | stop processing: n_tokens = 3398, truncated = 0
+srv  update_slots: all slots are idle
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.105 (315/2997) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.105 (> 0.100 thold), f_keep = 0.093
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 3398, total state size = 185.868 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.093, f_sim = 0.105
+srv          load:    - prompt with length    8376, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    8140, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    9258, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    7255, lcp =       6, f_keep = 0.001, f_sim = 0.002
+srv          load:    - prompt with length    3421, lcp =     271, f_keep = 0.079, f_sim = 0.090
+srv          load:    - prompt with length    3398, lcp =     315, f_keep = 0.093, f_sim = 0.105
+srv        update:  - cache state: 6 prompts, 2179.648 MiB (limits: 8192.000 MiB, 16384 tokens, 149764 est)
+srv        update:    - prompt 000002A26C6DCA50:    8376 tokens, checkpoints:  0,   458.159 MiB
+srv        update:    - prompt 000002A26C8714F0:    8140 tokens, checkpoints:  0,   445.250 MiB
+srv        update:    - prompt 000002A26C871B30:    9258 tokens, checkpoints:  0,   506.403 MiB
+srv        update:    - prompt 000002A26C8716D0:    7255 tokens, checkpoints:  0,   396.842 MiB
+srv        update:    - prompt 000002A15A431730:    3421 tokens, checkpoints:  0,   187.126 MiB
+srv        update:    - prompt 000002A26C53E950:    3398 tokens, checkpoints:  0,   185.868 MiB
+srv  get_availabl: prompt cache update took 94.14 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.400
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 1613 | processing task, is_child = 0
+slot   operator(): id  0 | task 1613 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 2997
+slot   operator(): id  0 | task 1613 | cached n_tokens = 315, memory_seq_rm [315, end)
+slot   operator(): id  0 | task 1613 | cached n_tokens = 827, memory_seq_rm [827, end)
+slot   operator(): id  0 | task 1613 | cached n_tokens = 1339, memory_seq_rm [1339, end)
+slot   operator(): id  0 | task 1613 | cached n_tokens = 1851, memory_seq_rm [1851, end)
+slot   operator(): id  0 | task 1613 | cached n_tokens = 2363, memory_seq_rm [2363, end)
+slot   operator(): id  0 | task 1613 | cached n_tokens = 2875, memory_seq_rm [2875, end)
+slot init_sampler: id  0 | task 1613 | init sampler, took 0.33 ms, tokens: text = 2997, total = 2997
+slot print_timing: id  0 | task 1613 | n_gen =    192, tg =  63.62 t/s, tg_3s =  63.95 t/s
+slot print_timing: id  0 | task 1613 | prompt eval time =    1202.17 ms /  2682 tokens (    0.45 ms per token,  2230.97 tokens per second)
+slot print_timing: id  0 | task 1613 |        eval time =    5902.98 ms /   376 tokens (   15.74 ms per token,    63.53 tokens per second)
+slot print_timing: id  0 | task 1613 |       total time =    7105.15 ms /  3058 tokens
+slot print_timing: id  0 | task 1613 |    graphs reused =       1891
+slot print_timing: id  0 | task 1613 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 1613 | stop processing: n_tokens = 3372, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/22 - 23:37:32 | 200 |    7.21s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/11/22 - 23:38:15 | 200 |   50.8ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:39:15 | 200 |  64.89ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:40:15 | 200 |   28.1ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:41:15 | 200 |  22.98ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:42:15 | 200 |  23.15ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:43:15 | 200 |  28.08ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:44:15 | 200 |  21.13ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:45:15 | 200 |  23.33ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:45:32 | 200 |  18.63ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:45:43 | 200 |  18.23ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:46:03 | 200 |  18.75ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:46:23 | 200 |  19.59ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:46:43 | 200 |   20.5ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:47:03 | 200 |  18.89ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:47:23 | 200 |   21.2ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:47:43 | 200 |  20.92ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:48:03 | 200 |  21.24ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:48:24 | 200 |  39.76ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:48:44 | 200 |  17.98ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:49:04 | 200 |  21.99ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:50:15 | 200 |   20.2ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:51:15 | 200 |  17.96ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:52:15 | 200 |  18.19ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:52:46 | 200 |   33.2ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:53:04 | 200 |  21.57ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:53:24 | 200 |  29.99ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:53:44 | 200 |  27.19ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:54:04 | 200 |  29.66ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:54:24 | 200 |  22.74ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:55:07 | 200 |  32.22ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:55:24 | 200 |  18.34ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:55:44 | 200 |  24.15ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:56:04 | 200 |  18.16ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:57:15 | 200 |  20.28ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:58:15 | 200 |   18.1ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/22 - 23:59:15 | 200 |  24.59ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:00:15 | 200 |  24.97ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:01:15 | 200 |  22.86ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:02:12 | 200 |  31.78ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:02:23 | 200 |   18.4ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:02:44 | 200 |  22.54ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:03:04 | 200 |  22.37ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:03:24 | 200 |  22.83ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:04:15 | 200 |  28.52ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:04:50 | 200 |  50.86ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:05:00 | 200 |  20.41ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:05:04 | 200 |  18.89ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:05:24 | 200 |  33.96ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:05:44 | 200 |  42.55ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/23 - 00:06:04 | 200 |  18.69ms |       127.0.0.1 | GET      "/api/tags"

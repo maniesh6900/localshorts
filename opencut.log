@@ -1,0 +1,46 @@
+$ turbo run dev --filter=@opencut/web
+
+Attention:
+Turborepo now collects completely anonymous telemetry regarding usage.
+This information is used to shape the Turborepo roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://turborepo.dev/docs/telemetry
+
+• turbo 2.9.6
+
+   • Packages in scope: @opencut/web
+   • Running dev in 1 packages
+   • Remote caching disabled
+
+@opencut/web:dev: cache bypass, force executing 8d6b7e33f146bb92
+@opencut/web:dev: $ next dev --turbopack
+@opencut/web:dev: Starting content-collections content-collections.ts
+@opencut/web:dev: build started ...
+@opencut/web:dev: ... finished build of 1 collection and 0 documents in 4ms
+@opencut/web:dev: start watching ...
+@opencut/web:dev: ▲ Next.js 16.1.3 (Turbopack)
+@opencut/web:dev: - Local:         http://localhost:3000
+@opencut/web:dev: - Network:       http://192.168.56.1:3000
+@opencut/web:dev: - Environments: .env.local
+@opencut/web:dev: 
+@opencut/web:dev: ✓ Starting...
+@opencut/web:dev: ✓ Ready in 4.1s
+@opencut/web:dev:  GET /projects 200 in 2.4s (compile: 2.1s, render: 392ms)
+@opencut/web:dev:  GET /handoff?src=http%3A%2F%2F127.0.0.1%3A8000%2Fapi%2Fjobs%2Ftest%2Fclips%2F0.mp4&name=Test%20clip 200 in 167ms (compile: 96ms, render: 71ms)
+@opencut/web:dev:  GET / 200 in 1046ms (compile: 844ms, render: 202ms)
+@opencut/web:dev: (node:328) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+@opencut/web:dev: (Use `node --trace-deprecation ...` to show where the warning was created)
+@opencut/web:dev:  GET /handoff?src=http%3A%2F%2Flocalhost%3A5173%2Fmedia%2Fsources%2F757736fd6466%2Fsource.mp4&name=Shipping%20Early%20Wins&start=22.500&end=41.100 200 in 517ms (compile: 231ms, render: 285ms)
+@opencut/web:dev:  GET /editor/localshorts-import 200 in 3.3s (compile: 3.3s, render: 44ms)
+@opencut/web:dev:  GET /editor/8b5c715f-bca4-47f6-a052-5c253d20eeae 200 in 186ms (compile: 50ms, render: 136ms)
+@opencut/web:dev: [?25h
+@opencut/web:dev: error: script "dev" exited with code 1
+ ERROR  @opencut/web#dev: command (G:\idea\localshorts\opencut\apps\web) C:\Users\kaj88\AppData\Roaming\npm\bun.cmd run dev exited (1)
+
+ Tasks:    0 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    1h30m1.219s 
+Failed:    @opencut/web#dev
+
+ ERROR  run failed: command  exited (1)
+error: script "dev:web" exited with code 1

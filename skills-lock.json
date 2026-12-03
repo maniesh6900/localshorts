@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "fill-vertical": {
+      "source": "jperrello/C0BALT_CUT",
+      "commit": "0e7069d603c1b96209d4650ccffc1c26d138ed0c",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/fill-vertical/SKILL.md",
+      "computedHash": "66114a360b4b3c74cd94f83f9781214e2defdd4babb95d5c894d578b3fd8437d"
+    }
+  }
+}

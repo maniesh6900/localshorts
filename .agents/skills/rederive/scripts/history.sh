@@ -6,7 +6,7 @@ set -u  # no -e or pipefail: head closing a pipe early is expected here
 
 repo="${1:-.}"
 here="$(cd "$(dirname "$0")" && pwd)"
-cd "$repo"
+cd "$repo" || exit 1
 
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   echo "NOT_A_GIT_REPO: no history to read. Build the map from the code structure below."

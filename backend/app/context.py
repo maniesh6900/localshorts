@@ -216,20 +216,19 @@ def _load(model_id: str) -> tuple[Any, Any]:
     with _load_lock:
         if model_id in _cache:
             return _cache[model_id]
-    import torch
-    from transformers import AutoModelForMultimodalLM, AutoProcessor
+        import torch
+        from transformers import AutoModelForMultimodalLM, AutoProcessor
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    dtype = torch.bfloat16 if device == "cuda" else torch.float32
-    processor = AutoProcessor.from_pretrained(
-        model_id, trust_remote_code=True, max_frames=192
-    )
-    model = AutoModelForMultimodalLM.from_pretrained(
-        model_id, dtype=dtype, device_map=device, trust_remote_code=True
-    ).eval()
-    with _load_lock:
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        dtype = torch.bfloat16 if device == "cuda" else torch.float32
+        processor = AutoProcessor.from_pretrained(
+            model_id, trust_remote_code=True, max_frames=192
+        )
+        model = AutoModelForMultimodalLM.from_pretrained(
+            model_id, dtype=dtype, device_map=device, trust_remote_code=True
+        ).eval()
         _cache[model_id] = (model, processor)
-    return model, processor
+        return _cache[model_id]
 
 
 def _cut_window(source: Path, start: float, end: float, folder: Path, audio_path: Path | None) -> list[Any]:

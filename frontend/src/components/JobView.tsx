@@ -606,16 +606,16 @@ function ClipCard({
                     </div>
                     <div className="grid grid-cols-2 gap-1">
                       <button
-                        onClick={() => zoomWebcam(-WEBCAM_ZOOM_STEP)}
-                        disabled={savingWebcam || webcamSize <= WEBCAM_SIZE_MIN}
+                        onClick={() => zoomWebcam(WEBCAM_ZOOM_STEP)}
+                        disabled={savingWebcam || webcamSize >= WEBCAM_SIZE_MAX}
                         title="Zoom the webcam panel out"
                         className="webcam-control text-xs"
                       >
                         −
                       </button>
                       <button
-                        onClick={() => zoomWebcam(WEBCAM_ZOOM_STEP)}
-                        disabled={savingWebcam || webcamSize >= WEBCAM_SIZE_MAX}
+                        onClick={() => zoomWebcam(-WEBCAM_ZOOM_STEP)}
+                        disabled={savingWebcam || webcamSize <= WEBCAM_SIZE_MIN}
                         title="Zoom the webcam panel in"
                         className="webcam-control text-xs"
                       >

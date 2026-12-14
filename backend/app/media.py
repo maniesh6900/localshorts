@@ -269,7 +269,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 )
                 text = _escape_ass(str(word["word"]).strip().upper())
                 parts.append(f"{{\\kf{step}{pop}}}{text} ")
-                offset_ms += step
+                offset_ms += step * 10
             # The whole line scales in with a short overshoot and fades out.
             line_in = "{\\fad(60,40)\\fscx76\\fscy76\\t(0,110,\\fscx110\\fscy110)\\t(110,190,\\fscx100\\fscy100)}"
             lines.append(
@@ -375,7 +375,7 @@ def render_clip(
 
     duration = max(0.4, end - start)
     common = "[0:v]split=2[bgsrc][fgsrc];"
-    if framing == "gaming" and webcam_box is None:
+    if framing == "gaming" and not has_webcam:
         # No facecam in this clip: splitting the gameplay into two panels would
         # just repeat the same shot, so frame it as one tall centre crop.
         info = video_info(source)

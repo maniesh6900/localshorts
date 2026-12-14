@@ -6,6 +6,7 @@ Prints entry points, the internal import graph (most imported files, files that 
 the most, edges among the central files) and the external packages used most.
 Covers JS/TS, Python, Go, Rust and C/C++. Output is capped so it fits in context.
 """
+import ast
 import json
 import os
 import re
@@ -33,8 +34,6 @@ ENTRY_NAMES = re.compile(
 JS_IMPORT = re.compile(
     r"""(?:import\s[^'"]*?from\s*|import\s*\(?\s*|require\s*\(\s*|export\s[^'"]*?from\s*)['"]([^'"]+)['"]"""
 )
-PY_FROM = re.compile(r"^\s*from\s+(\.*[\w.]*)\s+import\s+([\w*, ()]+)", re.M)
-PY_IMPORT = re.compile(r"^\s*import\s+([\w., ]+)", re.M)
 GO_IMPORT_BLOCK = re.compile(r"import\s*\(([^)]*)\)", re.S)
 GO_IMPORT_ONE = re.compile(r'import\s+(?:\w+\s+)?"([^"]+)"')
 # `mod x;` (a module in its own file) and `mod x {` (an inline module), in one pass.
@@ -52,8 +51,10 @@ C_MAIN = re.compile(r"\bint\s+main\s*\(")
 
 def list_files():
     try:
-        out = subprocess.run(["git", "-C", repo, "ls-files"], capture_output=True, text=True, check=True).stdout
-        files = out.splitlines()
+        out = subprocess.run(
+            ["git", "-C", repo, "ls-files", "-z"], capture_output=True, check=True
+        ).stdout
+        files = [os.fsdecode(path) for path in out.split(b"\0") if path]
     except (subprocess.CalledProcessError, FileNotFoundError):
         files = []
         for root, dirs, names in os.walk(repo):
@@ -87,7 +88,13 @@ def resolve_js(src, spec):
     if not spec.startswith("."):
         return None
     base = os.path.normpath(os.path.join(os.path.dirname(src), spec))
-    candidates = [base] + [base + e for e in JS_EXT] + [base + "/index" + e for e in JS_EXT]
+    stem, ext = os.path.splitext(base)
+    aliases = []
+    if ext in (".js", ".jsx", ".mjs", ".cjs"):
+        aliases = [stem + (".tsx" if ext == ".jsx" else ".ts")]
+        if ext != ".jsx":
+            aliases.append(stem + ".tsx")
+    candidates = [base] + aliases + [base + e for e in JS_EXT] + [base + "/index" + e for e in JS_EXT]
     for c in candidates:
         if c in fileset:
             return c
@@ -105,13 +112,19 @@ def resolve_py(src, module, names):
     else:
         base = os.path.join(*module.split("."))
     tries = [base + ".py", base + "/__init__.py"]
-    names = [n.strip(" ()").split(" as ")[0].strip() for n in names.split(",")]
-    tries += [os.path.join(base, n) + ".py" for n in names if n not in ("", "*")]
+    specific_tries = []
+    for name in names:
+        if name in ("", "*"):
+            continue
+        child = os.path.join(base, name)
+        specific_tries.extend([child + ".py", os.path.join(child, "__init__.py")])
+    tries += specific_tries
     # Projects often keep packages under src/.
     tries += ["src/" + t for t in tries]
+    specific_tries += ["src/" + t for t in specific_tries]
     hits = [os.path.normpath(t) for t in tries if os.path.normpath(t) in fileset]
-    # "from pkg import mod" points at mod, not at the package's __init__.
-    specific = [h for h in hits if not h.endswith("__init__.py")]
+    specific_paths = {os.path.normpath(t) for t in specific_tries}
+    specific = [h for h in hits if h in specific_paths]
     return specific or hits
 
 
@@ -309,20 +322,26 @@ for src in sources:
                 parts = spec.split("/")
                 external[("/".join(parts[:2]) if spec.startswith("@") else parts[0])] += 1
     elif ext == ".py":
-        for module, names in PY_FROM.findall(text):
-            hits = resolve_py(src, module, names)
-            edges[src].update(hits)
-            if not hits and not module.startswith("."):
-                external[module.split(".")[0]] += 1
-        for group in PY_IMPORT.findall(text):
-            for module in group.split(","):
-                module = module.strip().split(" ")[0]
-                if not module:
-                    continue
-                hits = resolve_py(src, module, "")
-                edges[src].update(hits)
-                if not hits:
-                    external[module.split(".")[0]] += 1
+        try:
+            tree = ast.parse(text)
+        except SyntaxError:
+            tree = None
+        if tree:
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom):
+                    module = "." * node.level + (node.module or "")
+                    names = [alias.name for alias in node.names]
+                    hits = resolve_py(src, module, names)
+                    edges[src].update(hits)
+                    if not hits and not module.startswith("."):
+                        external[module.split(".")[0]] += 1
+                elif isinstance(node, ast.Import):
+                    for alias in node.names:
+                        module = alias.name
+                        hits = resolve_py(src, module, [])
+                        edges[src].update(hits)
+                        if not hits:
+                            external[module.split(".")[0]] += 1
     elif ext == ".go":
         specs = GO_IMPORT_ONE.findall(text)
         for block in GO_IMPORT_BLOCK.findall(text):

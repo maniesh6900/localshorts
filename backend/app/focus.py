@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import os
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -388,7 +389,7 @@ def webcam_box(
 ) -> tuple[int, int, int, int] | None:
     """Find the webcam overlay in a horizontal gaming stream.
 
-    Samples frames across [start, end] and keeps the face that shows up in the
+    Samples frames across [start, end) and keeps the face that shows up in the
     same place for most of the clip — a real facecam. Gameplay-only footage
     returns None so the caller can fall back to a centre crop.
     """
@@ -421,7 +422,18 @@ def webcam_box(
     # Spread the samples over the whole clip, keeping long clips quick.
     span = end - start
     rate = min(4.0, max(samples_per_sec, WEBCAM_MAX_SAMPLES / max(0.1, span)))
-    step_frames = max(1, int(round(fps / rate)))
+    first_frame = max(0, math.ceil(start * fps))
+    end_frame = max(first_frame + 1, math.ceil(end * fps))
+    frame_count = end_frame - first_frame
+    sample_count = min(
+        WEBCAM_MAX_SAMPLES,
+        frame_count,
+        max(1, math.ceil(span * rate)),
+    )
+    sample_frames = [
+        first_frame + i * frame_count // sample_count
+        for i in range(sample_count)
+    ]
 
     cap = cv2.VideoCapture(str(source))
     if not cap.isOpened():
@@ -430,11 +442,8 @@ def webcam_box(
 
     per_frame: list[list[tuple[int, int, int, int]]] = []
     try:
-        cap.set(cv2.CAP_PROP_POS_MSEC, start * 1000.0)
-        while len(per_frame) < WEBCAM_MAX_SAMPLES:
-            for _ in range(step_frames - 1):
-                if not cap.grab():
-                    break
+        for frame_index in sample_frames:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, frame_index)
             ok, frame = cap.read()
             if not ok:
                 break

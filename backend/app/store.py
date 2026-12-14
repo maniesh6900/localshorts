@@ -135,6 +135,22 @@ def update_job(job_id: str, **fields: Any) -> None:
         conn.execute(f"UPDATE jobs SET {assignments} WHERE id = ?", (*encoded.values(), job_id))
 
 
+def update_clip(job_id: str, index: int, **fields: Any) -> dict[str, Any] | None:
+    """Patch one clip from the latest job row without losing concurrent edits."""
+    with _lock, _connect() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        row = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+        if not row:
+            return None
+        clips = list(_row_to_job(row).get("clips") or [])
+        target = next((c for c in clips if int(c.get("index", -1)) == index), None)
+        if target is None:
+            return None
+        target.update(fields)
+        conn.execute("UPDATE jobs SET clips = ? WHERE id = ?", (json.dumps(clips), job_id))
+        return target
+
+
 def append_log(job_id: str, message: str) -> None:
     job = get_job(job_id)
     if not job:
@@ -159,22 +175,21 @@ def rate_clip(job_id: str, index: int, rating: int) -> dict[str, Any] | None:
     later projects in the same category can be prompted with what the creator
     liked and disliked.
     """
-    job = get_job(job_id)
-    if not job:
-        return None
-    clips = list(job.get("clips") or [])
-    target = next((c for c in clips if int(c.get("index", -1)) == index), None)
-    if target is None:
-        return None
-
     rating = max(0, min(5, int(rating)))
-    for clip in clips:
-        if int(clip.get("index", -1)) == index:
-            clip["rating"] = rating
-    update_job(job_id, clips=clips)
-
-    category = str((job.get("options") or {}).get("category") or "general")
     with _lock, _connect() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        row = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+        if not row:
+            return None
+        job = _row_to_job(row)
+        clips = list(job.get("clips") or [])
+        target = next((c for c in clips if int(c.get("index", -1)) == index), None)
+        if target is None:
+            return None
+        target["rating"] = rating
+        conn.execute("UPDATE jobs SET clips = ? WHERE id = ?", (json.dumps(clips), job_id))
+
+        category = str((job.get("options") or {}).get("category") or "general")
         if rating <= 0:
             conn.execute(
                 "DELETE FROM clip_feedback WHERE job_id = ? AND clip_index = ?",
@@ -206,12 +221,37 @@ def rate_clip(job_id: str, index: int, rating: int) -> dict[str, Any] | None:
 
 def feedback_examples(category: str, limit: int = 6) -> list[dict[str, Any]]:
     """The creator's strongest likes and dislikes for a category, newest first."""
+    per_side = max(1, limit // 2)
     with _lock, _connect() as conn:
         rows = conn.execute(
-            """SELECT * FROM clip_feedback
-               WHERE category = ? AND rating > 0
-               ORDER BY rating DESC, created_at DESC LIMIT ?""",
-            (category, limit),
+            """WITH ranked AS (
+                   SELECT clip_feedback.*,
+                          ROW_NUMBER() OVER (
+                              PARTITION BY rating >= 4
+                              ORDER BY CASE WHEN rating >= 4 THEN rating END DESC,
+                                       CASE WHEN rating <= 2 THEN rating END ASC,
+                                       created_at DESC
+                          ) AS sample_rank
+                   FROM clip_feedback
+                   WHERE category = ? AND (rating >= 4 OR rating <= 2)
+               ),
+               balanced AS (
+                   SELECT * FROM ranked WHERE sample_rank <= ?
+               ),
+               remaining AS (
+                   SELECT * FROM ranked WHERE sample_rank > ?
+                   ORDER BY rating DESC, created_at DESC
+                   LIMIT max(0, ? - (SELECT COUNT(*) FROM balanced))
+               ),
+               selected AS (
+                   SELECT id, created_at, job_id, clip_index, category, rating,
+                          title, hook, transcript, duration FROM balanced
+                   UNION ALL
+                   SELECT id, created_at, job_id, clip_index, category, rating,
+                          title, hook, transcript, duration FROM remaining
+               )
+               SELECT * FROM selected ORDER BY created_at DESC LIMIT ?""",
+            (category, per_side, per_side, limit, limit),
         ).fetchall()
     return [dict(r) for r in rows]
 

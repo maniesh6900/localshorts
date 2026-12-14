@@ -60,16 +60,7 @@ def _loop() -> None:
 
 def _patch(job_id: str, index: int, **fields: Any) -> dict[str, Any] | None:
     with _lock:
-        job = store.get_job(job_id)
-        if not job:
-            return None
-        clips = list(job.get("clips") or [])
-        target = next((c for c in clips if int(c.get("index", -1)) == index), None)
-        if target is None:
-            return None
-        target.update(fields)
-        store.update_job(job_id, clips=clips)
-        return target
+        return store.update_clip(job_id, index, **fields)
 
 
 def _clamp(value: float, low: float, high: float) -> float:

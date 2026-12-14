@@ -7,11 +7,92 @@ from typing import Any, Callable
 
 import httpx
 
+from . import context
+
 ProgressFn = Callable[[str, float], None]
+
+# What "a good clip" means depends on the genre the creator picks. Each guide is
+# injected into the moment-selection prompt so a stand-up set is cut on bits
+# with a setup and a punchline, while a vlog is cut on candid personal beats.
+CATEGORY_GUIDES: dict[str, str] = {
+    "general": (
+        "No fixed genre. Pick self-contained moments with a clear hook and a payoff: "
+        "an opinion, a story beat, a surprising claim or a strong emotional line."
+    ),
+    "vlog": (
+        "Vlog / day-in-the-life. Favour candid, personal moments: an honest opinion, a "
+        "funny mishap, an emotional beat, a small revelation, a change of plan. The "
+        "creator should be talking to the viewer, not narrating logistics. Avoid "
+        "greetings, intros, 'so today we're going to', packing, driving and travel admin."
+    ),
+    "standup": (
+        "Stand-up comedy. Clip one self-contained bit: open just before the setup line, "
+        "keep the build, land the punchline and cut a beat after it. Include the audience "
+        "reaction (laughter/applause) that follows the punchline. Never start in the middle "
+        "of a joke, never split a setup from its punchline, and skip crowd work unless it "
+        "has its own payoff."
+    ),
+    "podcast": (
+        "Podcast / talk show. Favour hot takes, disagreements, confessions, funny stories "
+        "and quotable one-liners. Cut so the claim and the reasoning behind it both fit. "
+        "Avoid housekeeping, ad reads, greetings and long setups that need earlier context."
+    ),
+    "interview": (
+        "Interview / conversation. Pick answers that stand alone as a strong quote: a "
+        "revealing anecdote, a direct opinion or a surprising fact. Keep the question only "
+        "when the answer needs it to make sense; otherwise start on the answer."
+    ),
+    "education": (
+        "Education / explainer. Clip one complete idea: the question, the explanation and "
+        "the takeaway. Prefer 'did you know' facts, clean analogies and myth-busting. Avoid "
+        "half-explained tangents and mid-list starts."
+    ),
+    "gaming": (
+        "Gaming. Favour big reactions, clutch plays, rage moments, funny fails and strong "
+        "commentary callouts. Open just before the action peaks and end after the reaction, "
+        "so the payoff and the emotion both land."
+    ),
+    "fitness": (
+        "Fitness / coaching. Clip one actionable tip or one transformation beat: the mistake, "
+        "the fix and why it works. Avoid generic motivation with no concrete instruction."
+    ),
+}
+
+
+def category_guide(category: str) -> str:
+    return CATEGORY_GUIDES.get(category or "general", CATEGORY_GUIDES["general"])
+
+
+def _reference_block(references: list[dict[str, Any]] | None) -> str:
+    """What the creator rated before, so the model can imitate their taste."""
+    if not references:
+        return ""
+    liked = [r for r in references if int(r.get("rating") or 0) >= 4][:4]
+    disliked = [r for r in references if int(r.get("rating") or 0) <= 2][:3]
+    if not liked and not disliked:
+        return ""
+    lines = ["", "The creator rated clips from past videos in this genre:"]
+    for label, rows in (("LIKED", liked), ("DISLIKED", disliked)):
+        for row in rows:
+            text = " ".join(str(row.get("transcript") or "").split())[:240]
+            title = str(row.get("title") or "").strip()
+            hook = str(row.get("hook") or "").strip()
+            detail = f' \"{hook}\"' if hook else (f" {title}" if title else "")
+            lines.append(f"- {label} ({int(row.get('rating') or 0)}/5){detail}: {text}")
+    lines.append(
+        "Match the spirit of the LIKED clips and avoid what looks like the DISLIKED ones. "
+        "These are references, not moments to reuse."
+    )
+    return "\n".join(lines) + "\n"
+
+
 SYSTEM_PROMPT = (
     "You are a senior short-form video editor who has cut thousands of viral TikTok, "
     "Reels and YouTube Shorts. You pick moments that open with a strong hook, stand on "
-    "their own without setup, and end on a satisfying point. You always answer with JSON."
+    "their own without setup, and end on a satisfying point. Every title is built for "
+    "search: it starts with one relevant emoji icon, front-loads the exact keywords a "
+    "viewer would search for, and ends with 2-3 relevant hashtags (tags). Captions end "
+    "with relevant hashtags (tags) too. You always answer with JSON."
 
     "IMPORTANT: Detect crowd laughter moments. If the crowd is laughing, add approximately 10 seconds BEFORE the laugh starts and end the clip AFTER the laughter stops. "
     "Look for patterns like: [laughter], [applause], crowd laughing, audience laughing in the transcript. "
@@ -106,13 +187,108 @@ def _parse_json(text: str) -> dict[str, Any]:
     raise ValueError("The model did not return valid JSON.")
 
 
-def _transcript_block(segments: list[dict[str, Any]], start: float, end: float) -> str:
-    lines = []
+def _transcript_block(
+    segments: list[dict[str, Any]],
+    start: float,
+    end: float,
+    events: list[dict[str, Any]] | None = None,
+) -> str:
+    """Speech lines for a window, with detected scene events interleaved.
+
+    Event lines come from `context` (laughter, applause, silent action) and are
+    the only evidence of what the transcript cannot show. They are hints about
+    where to look; the timestamps used for cutting still come from Whisper.
+    """
+    rows: list[tuple[float, str]] = []
     for segment in segments:
         if segment["end"] <= start or segment["start"] >= end:
             continue
-        lines.append(f"[{segment['start']:.1f}-{segment['end']:.1f}] {segment['text']}")
-    return "\n".join(lines)
+        rows.append(
+            (segment["start"], f"[{segment['start']:.1f}-{segment['end']:.1f}] {segment['text']}")
+        )
+    for event in events or []:
+        if event["end"] <= start or event["start"] >= end:
+            continue
+        rows.append((event["start"], context.event_line(event)))
+    rows.sort(key=lambda row: row[0])
+    return "\n".join(line for _, line in rows)
+
+
+def _is_icon(char: str) -> bool:
+    """Rough emoji check: emoji live in the supplementary planes or common pictograph blocks."""
+    point = ord(char)
+    return point >= 0x1F300 or (0x2600 <= point <= 0x27BF)
+
+
+def _ensure_icon(title: str, minimum: int = 2) -> str:
+    """Make sure a generated title carries at least `minimum` emoji icons."""
+    title = (title or "").strip()
+    if not title:
+        return "✨🎬 Untitled moment"
+    if sum(1 for char in title if _is_icon(char)) >= minimum:
+        return title
+    # Another icon sits next to an existing one, or before the first word.
+    return f"✨{title}" if _is_icon(title[0]) else f"✨ {title}"
+
+
+_TAG_RE = re.compile(r"#[0-9A-Za-z_\u00c0-\u024f]+")
+_TAG_STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "your", "you", "are",
+    "was", "were", "have", "has", "had", "but", "not", "all", "can", "will",
+    "just", "how", "why", "what", "when", "who", "its", "it's", "out", "about",
+    "into", "over", "than", "then", "they", "them", "their", "our", "his", "her",
+    "him", "she", "her", "one", "two", "get", "got", "like", "more", "most",
+    "very", "really", "actually", "people", "video", "clip", "shorts", "short",
+}
+
+
+def _hashtags(text: str) -> list[str]:
+    return _TAG_RE.findall(text or "")
+
+
+def _keyword_tags(text: str, limit: int = 3) -> list[str]:
+    """Build simple hashtags from the significant words when none are supplied."""
+    tags: list[str] = []
+    seen: set[str] = set()
+    for word in re.findall(r"[A-Za-z][A-Za-z0-9']+", text or ""):
+        low = word.lower().strip("'")
+        if len(low) < 3 or low in _TAG_STOPWORDS or low in seen:
+            continue
+        seen.add(low)
+        tags.append(f"#{low}")
+        if len(tags) >= limit:
+            break
+    return tags
+
+
+def _ensure_title(title: str, caption: str = "", limit: int = 90) -> str:
+    """Guarantee an SEO shape: emoji icon, keywords, then 2-3 hashtag tags.
+
+    The model is told to write hashtags, but smaller local models often drop them.
+    Tags are taken from the caption (which is already tag-rich) and only derived
+    from the title words when the caption has none, so titles never lose their
+    search terms to an invented tag."""
+    title = _ensure_icon(title).strip()
+    tags = _hashtags(title)[:3]
+    present = {tag.lower() for tag in tags}
+    # Caption tags are written by the model for discoverability, so they make the
+    # best filler; keyword tags from the title are the last resort.
+    candidates = [tag for tag in _hashtags(caption) if tag.lower() not in present]
+    chosen = tags + candidates[: max(0, 3 - len(tags))]
+    if len(chosen) < 2:
+        seen = present | {tag.lower() for tag in chosen}
+        chosen += [
+            tag for tag in _keyword_tags(f"{title} {caption}")
+            if tag.lower() not in seen
+        ][: 2 - len(chosen)]
+    base = " ".join(_TAG_RE.sub("", title).split())
+    tag_text = " ".join(chosen)
+    if tag_text:
+        # Trim the keyword part, never the tags, so every title ends with its tags
+        # and still fits the limit.
+        room = max(1, limit - len(tag_text) - 1)
+        base = base[:room].rstrip(" ,.;:-")
+    return f"{base or '✨'} {tag_text}".strip()[:limit]
 
 
 def _validate(
@@ -141,14 +317,15 @@ def _validate(
             score = max(0, min(100, int(float(score))))
         except (TypeError, ValueError):
             score = 70
+        caption = str(item.get("caption") or "").strip()[:600]
         clips.append({
             "start": round(start, 2),
             "end": round(end, 2),
             "score": score,
-            "title": str(item.get("title") or "Untitled moment").strip()[:90],
+            "title": _ensure_title(str(item.get("title") or "Untitled moment"), caption),
             "hook": str(item.get("hook") or "").strip()[:70],
             "reason": str(item.get("reason") or "").strip()[:240],
-            "caption": str(item.get("caption") or "").strip()[:600],
+            "caption": caption,
             "source": "ai",
         })
     return clips
@@ -191,16 +368,22 @@ def _window_count(duration: float, count: int = 1, min_len: int = 0) -> int:
 REVIEW_SYSTEM_PROMPT = (
     "You are a meticulous short-form video editor doing quality-control passes on clips "
     "that were already cut. Each pass you re-read the transcript around every cut, tighten "
-    "the in/out points and sharpen the hook, title and caption. You never move a clip to a "
-    "different moment and you never invent content. You always answer with JSON."
+    "the in/out points and sharpen the hook, title and caption. Titles stay SEO-friendly: "
+    "one relevant emoji icon first, the exact search keywords next, and 2-3 relevant "
+    "hashtags (tags) at the end. Captions end with relevant hashtags (tags) too. You never "
+    "move a clip to a different moment and you never invent content. You always answer with JSON."
 )
 
 
-def _review_block(clips: list[dict[str, Any]], segments: list[dict[str, Any]]) -> str:
+def _review_block(
+    clips: list[dict[str, Any]],
+    segments: list[dict[str, Any]],
+    events: list[dict[str, Any]] | None = None,
+) -> str:
     parts: list[str] = []
     for index, clip in enumerate(clips):
         start, end = clip["start"], clip["end"]
-        context = _transcript_block(segments, max(0.0, start - 8), end + 8)
+        around = _transcript_block(segments, max(0.0, start - 8), end + 8, events)
         parts.append(
             f"### Clip {index}\n"
             f"Current cut: {start:.1f} → {end:.1f}s ({end - start:.1f}s)\n"
@@ -208,7 +391,7 @@ def _review_block(clips: list[dict[str, Any]], segments: list[dict[str, Any]]) -
             f"Title: {clip.get('title') or '(none)'}\n"
             f"Caption: {clip.get('caption') or '(none)'}\n"
             f"Score: {clip.get('score')}\n"
-            f"Transcript around the cut (lines outside the cut are context):\n{context}"
+            f"Transcript around the cut (lines outside the cut are context):\n{around}"
         )
     return "\n\n".join(parts)
 
@@ -219,6 +402,7 @@ def _review_prompt(
     min_len: int,
     max_len: int,
     notes: str,
+    events: list[dict[str, Any]] | None = None,
 ) -> str:
     previous = f"\nWhat you noted in the previous pass:\n{notes}\n" if notes else ""
     return f"""Review these {len(clips)} cuts and improve each one. This is a refinement pass, not a new selection.
@@ -228,14 +412,14 @@ Rules:
 - You may move a start/end by up to ~15 seconds to trim filler, false starts, "um", repeated sentences, or to include the line that sets up the hook.
 - Start on the hook and end on a complete thought. Each clip must stay between {min_len} and {max_len} seconds.
 - Clips must not overlap each other.
-- Rewrite the hook (max 8 words), title (max 8 words) and caption (with 3 hashtags) to be sharper, in the same language as the transcript. Never use Devanagari if the transcript is Hinglish.
+- Rewrite the hook (max 8 words). Rewrite the title to be SEO-friendly: two or three relevant emoji icons, then up to 8 words that front-load the exact keywords people search for (topic, person, place, benefit), then 2-3 relevant hashtags (tags), e.g. "🔥💪 5 Gym Mistakes Killing Your Gains #gym #fitness". Rewrite the caption as a short social caption followed by 3-5 relevant hashtags (tags). Keep everything in the same language as the transcript. Never use Devanagari if the transcript is Hinglish.
 - Only raise the score when the cut genuinely got better; lower it if it got worse. Spread the scores honestly.
 - Return every clip, with its index unchanged.
 {previous}
 Reply with JSON exactly in this shape:
-{{"clips": [{{"index": 0, "start": 12.4, "end": 45.9, "score": 88, "title": "Short title", "hook": "Opening line", "caption": "Caption #tag #tag #tag"}}], "notes": "One line on what you changed"}}
+{{"clips": [{{"index": 0, "start": 12.4, "end": 45.9, "score": 88, "title": "🔥💡 Searchable title #tag #tag #tag", "hook": "Opening line", "caption": "Caption #tag #tag #tag"}}], "notes": "One line on what you changed"}}
 
-{_review_block(clips, segments)}"""
+{_review_block(clips, segments, events)}"""
 
 
 def _apply_review(
@@ -284,6 +468,10 @@ def _apply_review(
             for field, limit in (("title", 90), ("hook", 70), ("caption", 600)):
                 value = str(item.get(field) or "").strip()
                 if value:
+                    if field == "title":
+                        value = _ensure_title(
+                            value, str(item.get("caption") or new.get("caption") or "")
+                        )
                     new[field] = value[:limit]
             # A score only describes a cut that was actually used.
             if accepted_cut or (start, end) == (clip["start"], clip["end"]):
@@ -313,6 +501,7 @@ def refine(
     settings: dict[str, Any],
     on_progress: ProgressFn,
     passes: int | None = None,
+    events: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Run the model over its own cuts a few times, improving them each pass."""
     duration = float(transcript.get("duration") or 0)
@@ -329,7 +518,7 @@ def refine(
 
     for index in range(passes):
         on_progress(f"AI review pass {index + 1} of {passes}…", (index / passes) * 100)
-        block = _review_block(current, segments)
+        block = _review_block(current, segments, events)
         if not block.strip():
             break
         try:
@@ -337,7 +526,10 @@ def refine(
                 settings,
                 [
                     {"role": "system", "content": REVIEW_SYSTEM_PROMPT},
-                    {"role": "user", "content": _review_prompt(current, segments, min_len, max_len, notes)},
+                    {
+                        "role": "user",
+                        "content": _review_prompt(current, segments, min_len, max_len, notes, events),
+                    },
                 ],
             )
             parsed = _parse_json(content)
@@ -367,15 +559,20 @@ def _prompt(
     max_len: int,
     total: float,
     taken: list[dict[str, Any]] | None = None,
+    category: str = "general",
+    references: list[dict[str, Any]] | None = None,
 ) -> str:
     used = ""
     if taken:
         ranges = ", ".join(f"{c['start']:.0f}-{c['end']:.0f}s" for c in taken[:12])
         used = f"- These moments are already selected, never return them again: {ranges}\n"
+    genre = f"Genre: {category} — {category_guide(category)}\n"
+    refs = _reference_block(references)
     return f"""Find the {count} best moments for vertical short-form clips in this transcript.
 
 Transcript lines are formatted [start_seconds-end_seconds] text. The source video is {total:.0f} seconds long.
 
+{genre}{refs}
 Rules:
 - Each clip must be between {min_len} and {max_len} seconds long.
 - Start on a hook (a question, bold claim, story beat) and end on a complete thought.
@@ -383,13 +580,15 @@ Rules:
 - Spread the clips across the entire video: take them from the beginning, the middle and the end. Never cluster them all in the first minutes.
 - The spoken words inside the clip must make sense with no extra context.
 - AI must detect crowd laughter: add ~10 seconds before laughter starts and end 2-3 seconds after laughter stops. Look for [laughter], [applause], crowd laughing, audience laughing patterns. Adjust clip boundaries accordingly.
+- Lines shaped like [14.0-26.0] (laughter) or [26.0-40.0] (action) (gameplay, explosion) come from watching the video and listening to its soundtrack. They are the only evidence of laughter, applause, music and silent action, so treat them as real: a clip can open on a (laughter) or (action) line even when nobody is speaking.
 {used}- Return exactly {count} clips — never fewer.
 - Write "hook" as one punchy opening line (max 8 words) that teases the clip, in the same language as the transcript. If the transcript is Hindi in Latin letters (Hinglish), write the hook and title in Hinglish too — never in Devanagari.
-- Write "caption" as a short social caption with 3 hashtags.
+- Write "title" as an SEO-friendly title: two or three relevant emoji icons, then up to 8 words that front-load the exact keywords people would search for (topic, person, place, benefit), then 2-3 relevant hashtags (tags). Example: "🔥💪 5 Gym Mistakes Killing Your Gains #gym #fitness". Same language as the transcript.
+- Write "caption" as a short social caption followed by 3-5 relevant hashtags (tags) for discoverability.
 - "score" is virality from 0-100; be honest and spread the scores.
 
 Reply with JSON exactly in this shape:
-{{"clips": [{{"start": 12.4, "end": 45.9, "score": 88, "title": "Short title", "hook": "Opening line", "reason": "Why it works", "caption": "Caption #tag #tag #tag"}}]}}
+{{"clips": [{{"start": 12.4, "end": 45.9, "score": 88, "title": "🔥💡 Searchable title #tag #tag #tag", "hook": "Opening line", "reason": "Why it works", "caption": "Short caption #tag #tag #tag"}}]}}
 
 Transcript:
 {block}"""
@@ -511,7 +710,7 @@ def _top_up_clips(
                 "start": round(start, 2),
                 "end": round(end, 2),
                 "score": 0,
-                "title": (inside[0]["text"][:60] if inside else f"Moment {len(existing) + len(clips) + 1}"),
+                "title": _ensure_title(inside[0]["text"][:60] if inside else f"Moment {len(existing) + len(clips) + 1}", text),
                 "hook": "",
                 "reason": "Filled in automatically — the AI returned fewer clips than requested.",
                 "caption": text,
@@ -526,12 +725,15 @@ def analyze(
     options: dict[str, Any],
     settings: dict[str, Any],
     on_progress: ProgressFn,
+    references: list[dict[str, Any]] | None = None,
+    events: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], str]:
     duration = float(transcript.get("duration") or 0)
     segments = transcript.get("segments", [])
     count = int(options.get("clip_count") or 5)
     min_len = int(options.get("min_length") or 20)
     max_len = int(options.get("max_length") or 60)
+    category = str(options.get("category") or "general")
 
     windows = _window_count(duration, count, min_len)
     window_size = duration / windows
@@ -554,7 +756,7 @@ def analyze(
             deficit = count - len(all_clips)
             start = index * window_size
             end = min(duration, start + window_size)
-            block = _transcript_block(segments, start, end)
+            block = _transcript_block(segments, start, end, events)
             if not block.strip():
                 continue
             # ask for enough to cover the remaining deficit across remaining windows
@@ -571,7 +773,7 @@ def analyze(
                     settings,
                     [
                         {"role": "system", "content": SYSTEM_PROMPT},
-                        {"role": "user", "content": _prompt(block, want, min_len, max_len, duration, all_clips)},
+                        {"role": "user", "content": _prompt(block, want, min_len, max_len, duration, all_clips, category, references)},
                     ],
                 )
                 parsed = _parse_json(content)
@@ -644,7 +846,7 @@ def heuristic_clips(
             "start": round(start, 2),
             "end": round(end, 2),
             "score": 0,
-            "title": (first[:60] or f"Moment {index + 1}"),
+            "title": _ensure_title(first[:60] or f"Moment {index + 1}", text),
             "hook": "",
             "reason": "Evenly spaced fallback — the AI step did not return clips.",
             "caption": text,

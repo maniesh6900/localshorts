@@ -14,12 +14,17 @@ export interface Clip {
   url: string
   thumbnail: string
   source: 'ai' | 'heuristic' | 'edited'
+  /** 1-5 stars the creator gave this clip; 0 or missing means unrated. */
+  rating?: number
 
   /* Editor state, present once the clip has been rendered. */
   orig_start?: number
   orig_end?: number
-  framing?: 'blur' | 'crop'
+  framing?: 'blur' | 'crop' | 'gaming'
   captions?: boolean
+  webcam_box?: number[]
+  /** Manual webcam position/size, for streams where detection got it wrong. */
+  webcam_override?: WebcamOverride | null
   offset?: number | null
   volume?: number
   version?: number
@@ -30,14 +35,46 @@ export interface Clip {
   pending_edit?: Record<string, unknown> | null
 }
 
+export interface WebcamOverride {
+  /** Panel centre as a fraction of the frame, 0–1. */
+  x: number
+  /** Panel centre as a fraction of the frame, 0–1. */
+  y: number
+  /** Panel width as a fraction of the frame width, 0.15–0.45. */
+  size: number
+}
+
 export interface JobOptions {
   clip_count: number
   min_length: number
   max_length: number
-  framing: 'blur' | 'crop'
+  framing: 'blur' | 'crop' | 'gaming'
   captions: boolean
+  webcam_box?: number[]
   language: string
   ai_passes: number
+  category?: ClipCategory
+}
+
+export type ClipCategory =
+  | 'general'
+  | 'vlog'
+  | 'standup'
+  | 'podcast'
+  | 'interview'
+  | 'education'
+  | 'gaming'
+  | 'fitness'
+
+export const CATEGORY_LABELS: Record<ClipCategory, string> = {
+  general: 'General',
+  vlog: 'Vlog',
+  standup: 'Stand-up comedy',
+  podcast: 'Podcast',
+  interview: 'Interview',
+  education: 'Education',
+  gaming: 'Gaming',
+  fitness: 'Fitness',
 }
 
 export interface Job {
@@ -91,6 +128,11 @@ export interface Settings {
   language: string
   cookies_from_browser: string
   cookies_file: string
+  /** Run LFM3-Omni over the video to tag laughter, applause and action. */
+  context_tagger: boolean
+  context_model: string
+  /** 90-second video windows per job; long videos are sampled evenly. */
+  context_max_windows: number
 }
 
 export interface SystemInfo {

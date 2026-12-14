@@ -193,8 +193,16 @@ def build_ass(
     captions: bool = True,
 ) -> str:
     duration = max(0.5, clip_end - clip_start)
-    caption_margin = 380 if framing == "crop" else 430
-    hook_margin = 220 if framing == "crop" else 330
+    if framing == "gaming":
+        # Big captions over the middle of the lower gameplay panel, hook at the split.
+        caption_margin = 520
+        hook_margin = 720
+    elif framing == "crop":
+        caption_margin = 380
+        hook_margin = 220
+    else:
+        caption_margin = 430
+        hook_margin = 330
 
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -205,8 +213,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Caption,Arial Black,80,&H0000E5FF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,1,0,1,8,0,2,70,70,{caption_margin},1
-Style: Hook,Arial Black,78,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,-1,0,0,0,100,100,0,0,1,10,3,8,90,90,{hook_margin},1
+Style: Caption,Arial Black,84,&H0000E5FF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,9,3,2,70,70,{caption_margin},1
+Style: Hook,Arial Black,80,&H00FFFFFF,&H00FFFFFF,&H00101010,&HA0000000,-1,0,0,0,100,100,0,0,1,11,4,8,90,90,{hook_margin},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -216,7 +224,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if hook.strip():
         text = _escape_ass(hook.strip().upper())
         hook_end = min(3.6, duration)
-        lines.append(f"Dialogue: 0,{_ts(0)},{_ts(hook_end)},Hook,,0,0,0,,{text}")
+        # Overshoot pop plus a soft fade so the hook lands instead of appearing.
+        pop = "{\\fad(140,160)\\fscx78\\fscy78\\t(0,170,\\fscx108\\fscy108)\\t(170,280,\\fscx100\\fscy100)}"
+        lines.append(f"Dialogue: 0,{_ts(0)},{_ts(hook_end)},Hook,,0,0,0,,{pop}{text}")
 
     if captions:
         visible = [
@@ -246,11 +256,25 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             # leaving words half-highlighted or fully coloured before they are said.
             spans = [max(4, int(round((word["end"] - word["start"]) * 100))) for word in chunk]
             scale = (end - start) * 100 / max(1, sum(spans))
+            # Each word pops slightly larger right as it is spoken, then settles.
+            # The offsets are milliseconds into the caption line, which libass
+            # expects for \t(), so they follow the scaled karaoke spans.
             parts = []
+            offset_ms = 0
             for word, cs in zip(chunk, spans):
+                step = max(4, int(round(cs * scale)))
+                pop = (
+                    f"\\t({offset_ms},{offset_ms + 90},\\fscx118\\fscy118)"
+                    f"\\t({offset_ms + 90},{offset_ms + 210},\\fscx100\\fscy100)"
+                )
                 text = _escape_ass(str(word["word"]).strip().upper())
-                parts.append(f"{{\\kf{max(4, int(round(cs * scale)))}}}{text} ")
-            lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Caption,,0,0,0,,{''.join(parts).strip()}")
+                parts.append(f"{{\\kf{step}{pop}}}{text} ")
+                offset_ms += step
+            # The whole line scales in with a short overshoot and fades out.
+            line_in = "{\\fad(60,40)\\fscx76\\fscy76\\t(0,110,\\fscx110\\fscy110)\\t(110,190,\\fscx100\\fscy100)}"
+            lines.append(
+                f"Dialogue: 0,{_ts(start)},{_ts(end)},Caption,,0,0,0,,{line_in}{''.join(parts).strip()}"
+            )
 
     return header + "\n".join(lines) + "\n"
 
@@ -336,16 +360,32 @@ def render_clip(
     focus: list[tuple[float, float, list[tuple[float, float]]]] | None = None,
     offset: float | None = None,
     gain: float = 1.0,
+    webcam_box: tuple[int, int, int, int] | None = None,
+    webcam_region: tuple[int, int, int, int] | None = None,
 ) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     ass_path = out_path.with_suffix(".ass")
+    # A gaming clip with no facecam renders as one tall crop, so its captions
+    # use that layout's margins rather than the split template's.
+    has_webcam = webcam_box is not None or webcam_region is not None
+    caption_layout = "crop" if framing == "gaming" and not has_webcam else framing
     ass_path.write_text(
-        build_ass(words, start, end, hook, framing, captions), encoding="utf-8"
+        build_ass(words, start, end, hook, caption_layout, captions), encoding="utf-8"
     )
 
     duration = max(0.4, end - start)
     common = "[0:v]split=2[bgsrc][fgsrc];"
-    if framing == "crop":
+    if framing == "gaming" and webcam_box is None:
+        # No facecam in this clip: splitting the gameplay into two panels would
+        # just repeat the same shot, so frame it as one tall centre crop.
+        info = video_info(source)
+        crop_w, crop_h = _crop_window(info["width"], info["height"])
+        graph = (
+            f"[0:v]crop={crop_w}:{crop_h}:{(info['width'] - crop_w) // 2}:{(info['height'] - crop_h) // 2},"
+            "scale=1080:1920:force_original_aspect_ratio=increase,"
+            "crop=1080:1920,setsar=1"
+        )
+    elif framing == "crop":
         info = video_info(source)
         crop_w, crop_h = _crop_window(info["width"], info["height"])
         limit = max(0, info["width"] - crop_w)
@@ -361,6 +401,70 @@ def render_clip(
             f"[0:v]crop={crop_w}:{crop_h}:{x_expr}:{y_expr},"
             "scale=1080:1920:force_original_aspect_ratio=increase,"
             "crop=1080:1920,setsar=1"
+        )
+    elif framing == "gaming":
+        info = video_info(source)
+        sw, sh = info["width"], info["height"]
+
+        def _even(v: int) -> int:
+            return max(2, v - (v % 2))
+
+        # Top 40%: the webcam, sized from the face so the panel holds the
+        # whole picture-in-picture shot with the head filling about two thirds
+        # of it (like the reference reaction split).
+        top_h = 768
+        top_w = 1080
+        if webcam_region is not None:
+            # Manual override: the editor's position/zoom is the panel window.
+            rx, ry, rw, rh = webcam_region
+            crop_w = _even(max(2, min(sw, rw)))
+            crop_h = _even(max(2, min(sh, rh)))
+            x = max(0, min(sw - crop_w, rx))
+            y = max(0, min(sh - crop_h, ry))
+        elif webcam_box is not None:
+            fx, fy, fw, fh = webcam_box
+            cx = fx + fw // 2
+            cy = fy + fh // 2
+            # Frame the whole webcam shot: twice the face tall leaves room
+            # for the hair and shoulders instead of a giant close-up face.
+            crop_h = _even(min(sh, int(round(fh * 2.0))))
+            crop_w = _even(min(sw, int(round(crop_h * (top_w / top_h)))))
+            if crop_w > sw:
+                crop_w = _even(sw)
+                crop_h = _even(int(round(crop_w * (top_h / top_w))))
+            x = max(0, min(sw - crop_w, cx - crop_w // 2))
+            # Keep the eyeline above the middle so hair and shoulders fit.
+            y = max(0, min(sh - crop_h, cy - int(crop_h * 0.52)))
+        else:  # unreachable: handled by the no-webcam branch above
+            crop_h = _even(min(sh, int(sh * 0.5)))
+            crop_w = _even(min(sw, int(round(crop_h * (top_w / top_h)))))
+            x = max(0, (sw - crop_w) // 2)
+            y = 0
+        webcam_part = (
+            f"[0:v]crop={crop_w}:{crop_h}:{x}:{y},"
+            f"scale={top_w}:{top_h}:force_original_aspect_ratio=increase,"
+            f"crop={top_w}:{top_h},setsar=1[web];"
+        )
+
+        # Bottom 60%: gameplay crop (zoomed in, centre of frame).
+        bot_h = 1152
+        bot_w = 1080
+        game_crop_h = _even(sh)
+        game_crop_w = _even(int(round(game_crop_h * (bot_w / bot_h))))
+        if game_crop_w > sw:
+            game_crop_w = _even(sw)
+            game_crop_h = _even(int(round(game_crop_w * (bot_h / bot_w))))
+        gx = max(0, (sw - game_crop_w) // 2)
+        gy = max(0, (sh - game_crop_h) // 2)
+        game_part = (
+            f"[0:v]crop={game_crop_w}:{game_crop_h}:{gx}:{gy},"
+            f"scale={bot_w}:{bot_h}:force_original_aspect_ratio=increase,"
+            f"crop={bot_w}:{bot_h},setsar=1[game];"
+        )
+        # Thin light divider where the webcam and gameplay panels meet.
+        graph = (
+            f"{webcam_part}{game_part}[web][game]vstack=inputs=2,"
+            "drawbox=x=0:y=764:w=1080:h=8:color=white@0.9:t=fill"
         )
     else:
         background = (

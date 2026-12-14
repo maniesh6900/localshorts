@@ -108,7 +108,7 @@ async def create_job(
     url = url.strip()
     if not url and not file:
         raise HTTPException(400, "Paste a video link or choose a file first.")
-    if framing not in ("blur", "crop"):
+    if framing not in ("blur", "crop", "gaming"):
         framing = "blur"
 
     options = {
@@ -332,6 +332,10 @@ def delete_stt(task_id: str) -> dict[str, bool]:
     if not stt.delete(task_id):
         raise HTTPException(404, "Transcription not found.")
     return {"deleted": True}
+
+@app.get("/heath")
+def get_health():
+    return {"msg" :"everything is seems FINE>>"}
 
 
 # Production: serve the built frontend when it exists (dev uses Vite on :5173).

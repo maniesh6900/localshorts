@@ -1,8 +1,29 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { api, formatDuration, timeAgo } from '../api'
-import type { Clip, Job, SystemInfo } from '../types'
+import {
+  CATEGORY_LABELS,
+  type Clip,
+  type Job,
+  type SystemInfo,
+  type WebcamOverride,
+} from '../types'
 import { Button, Icon, ProgressBar, Spinner } from './ui'
 import { navigate } from '../App'
+
+// Manual webcam framing: nudge the panel in steps, zoom within the render
+// limits the backend clamps to anyway.
+const WEBCAM_MOVE_STEP = 0.05
+const WEBCAM_ZOOM_STEP = 0.02
+const WEBCAM_SIZE_MIN = 0.15
+const WEBCAM_SIZE_MAX = 0.45
+const WEBCAM_SIZE_DEFAULT = 0.3
+// The preview assumes a 16:9 source frame, the shape of most stream footage.
+const WEBCAM_PREVIEW_ASPECT = 16 / 9
+const WEBCAM_PANEL_ASPECT = 1080 / 768
+
+function clamp(value: number, low: number, high: number): number {
+  return Math.min(high, Math.max(low, value))
+}
 
 const STEPS = [
   { label: 'Prepare', from: 0, to: 22 },
@@ -14,6 +35,8 @@ const STEPS = [
 export function JobView({ jobId, system }: { jobId: string; system: SystemInfo | null }) {
   const [job, setJob] = useState<Job | null>(null)
   const [loadError, setLoadError] = useState('')
+  // Bumped when a clip starts re-rendering so the poll picks the job back up.
+  const [refreshTick, setRefreshTick] = useState(0)
 
   useEffect(() => {
     let alive = true
@@ -40,7 +63,7 @@ export function JobView({ jobId, system }: { jobId: string; system: SystemInfo |
       alive = false
       if (timer) window.clearTimeout(timer)
     }
-  }, [jobId])
+  }, [jobId, refreshTick])
 
   async function remove() {
     if (!job) return
@@ -112,6 +135,9 @@ export function JobView({ jobId, system }: { jobId: string; system: SystemInfo |
               <span className="inline-flex items-center gap-1">
                 <Icon name={job.source_kind === 'url' ? 'link' : 'folder'} className="size-3.5" />
                 {job.source_kind === 'url' ? 'YouTube link' : 'Uploaded file'}
+              </span>
+              <span className="chip">
+                {CATEGORY_LABELS[job.options.category ?? 'general']}
               </span>
               <span>{job.clips.length} clip{job.clips.length === 1 ? '' : 's'}</span>
             </div>
@@ -210,7 +236,11 @@ export function JobView({ jobId, system }: { jobId: string; system: SystemInfo |
               {job.status === 'done' ? 'Your clips' : 'Rendered so far'}
             </h2>
             <span className="text-xs text-mist-500">
-              {job.options.framing === 'crop' ? 'Fill frame' : 'Blurred backdrop'} ·{' '}
+              {job.options.framing === 'crop'
+                ? 'Fill frame'
+                : job.options.framing === 'gaming'
+                  ? 'Gaming split'
+                  : 'Blurred backdrop'} ·{' '}
               {job.options.captions ? 'Captions on' : 'No captions'}
             </span>
           </div>
@@ -219,7 +249,9 @@ export function JobView({ jobId, system }: { jobId: string; system: SystemInfo |
               <ClipCard
                 key={item.index}
                 clip={item}
+                jobId={job.id}
                 canEdit={job.status === 'done'}
+                onRenderStarted={() => setRefreshTick((tick) => tick + 1)}
                 handoffUrl={openCutHandoffUrl(item, job)}
               />
             ))}
@@ -275,14 +307,138 @@ function openCutHandoffUrl(clip: Clip, job: Job) {
 
 function ClipCard({
   clip,
+  jobId,
   canEdit,
+  onRenderStarted,
   handoffUrl,
 }: {
   clip: Clip
+  jobId: string
   canEdit: boolean
+  onRenderStarted: () => void
   handoffUrl: string
 }) {
   const [copied, setCopied] = useState(false)
+  const [rating, setRating] = useState(clip.rating ?? 0)
+  const [savingRating, setSavingRating] = useState(false)
+  const [webcamX, setWebcamX] = useState(clip.webcam_override?.x ?? 0.5)
+  const [webcamY, setWebcamY] = useState(clip.webcam_override?.y ?? 0.5)
+  const [webcamSize, setWebcamSize] = useState(clip.webcam_override?.size ?? WEBCAM_SIZE_DEFAULT)
+  const [savingWebcam, setSavingWebcam] = useState(false)
+  const [webcamError, setWebcamError] = useState('')
+  const previewRef = useRef<HTMLDivElement>(null)
+  const dragRef = useRef<{
+    pointerId: number
+    mode: 'move' | 'resize'
+    frameW: number
+    frameH: number
+    startX: number
+    startY: number
+    originX: number
+    originY: number
+    originSize: number
+  } | null>(null)
+
+  async function rate(value: number) {
+    if (savingRating) return
+    const previous = rating
+    const next = rating === value ? 0 : value
+    setRating(next)
+    setSavingRating(true)
+    try {
+      await api.rateClip(jobId, clip.index, next)
+    } catch {
+      setRating(previous)
+    } finally {
+      setSavingRating(false)
+    }
+  }
+  // Gaming clips built from a stream need a manual corner when the detector
+  // framed the wrong part of the gameplay.
+  const canFixWebcam = canEdit && clip.framing === 'gaming' && !clip.rendering
+
+  async function applyWebcam(override: WebcamOverride | null) {
+    if (savingWebcam) return
+    setSavingWebcam(true)
+    setWebcamError('')
+    try {
+      await api.editClip(jobId, clip.index, { framing: 'gaming', webcam_override: override })
+      onRenderStarted()
+    } catch (err) {
+      setWebcamError(err instanceof Error ? err.message : 'Could not re-render this clip.')
+    } finally {
+      setSavingWebcam(false)
+    }
+  }
+
+  function moveWebcam(dx: number, dy: number) {
+    setWebcamX((value) => clamp(value + dx, 0, 1))
+    setWebcamY((value) => clamp(value + dy, 0, 1))
+  }
+
+  function zoomWebcam(delta: number) {
+    setWebcamSize((value) => clamp(value + delta, WEBCAM_SIZE_MIN, WEBCAM_SIZE_MAX))
+  }
+
+  // Same shape and clamping the renderer uses, so the box matches the output.
+  const panelWidth = clamp(webcamSize, WEBCAM_SIZE_MIN, WEBCAM_SIZE_MAX)
+  const panelHeight = panelWidth * (WEBCAM_PREVIEW_ASPECT / WEBCAM_PANEL_ASPECT)
+  const panelLeft = clamp(webcamX - panelWidth / 2, 0, 1 - panelWidth)
+  const panelTop = clamp(webcamY - panelHeight / 2, 0, 1 - panelHeight)
+
+  function startPreviewDrag(event: ReactPointerEvent<HTMLElement>, mode: 'move' | 'resize') {
+    const frame = previewRef.current
+    if (!frame || savingWebcam) return
+    event.preventDefault()
+    // The resize handle sits inside the draggable box; don't start both.
+    event.stopPropagation()
+    const rect = frame.getBoundingClientRect()
+    dragRef.current = {
+      pointerId: event.pointerId,
+      mode,
+      frameW: rect.width,
+      frameH: rect.height,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: webcamX,
+      originY: webcamY,
+      originSize: webcamSize,
+    }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  function movePreviewDrag(event: ReactPointerEvent<HTMLElement>) {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    const dx = (event.clientX - drag.startX) / drag.frameW
+    const dy = (event.clientY - drag.startY) / drag.frameH
+    if (drag.mode === 'move') {
+      setWebcamX(clamp(drag.originX + dx, 0, 1))
+      setWebcamY(clamp(drag.originY + dy, 0, 1))
+    } else {
+      setWebcamSize(clamp(drag.originSize + dx, WEBCAM_SIZE_MIN, WEBCAM_SIZE_MAX))
+    }
+  }
+
+  function endPreviewDrag(event: ReactPointerEvent<HTMLElement>) {
+    if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null
+  }
+
+  async function useSelectedWebcam() {
+    await applyWebcam({
+      x: Number(webcamX.toFixed(3)),
+      y: Number(webcamY.toFixed(3)),
+      size: Number(webcamSize.toFixed(3)),
+    })
+  }
+
+  async function resetWebcam() {
+    setWebcamX(0.5)
+    setWebcamY(0.5)
+    setWebcamSize(WEBCAM_SIZE_DEFAULT)
+    await applyWebcam(null)
+  }
+
   // Only rendered clips can be handed off — never a clip that is still being made.
   const canHandoff = canEdit && Boolean(clip.url) && !clip.rendering
 
@@ -332,6 +488,171 @@ function ClipCard({
       <div className="mt-3 space-y-2">
         <h3 className="line-clamp-2 text-[13px] font-semibold leading-snug text-mist-200">{clip.title}</h3>
         {clip.hook && <p className="line-clamp-2 text-xs leading-relaxed text-brand-300/90">“{clip.hook}”</p>}
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] font-semibold tracking-wide text-mist-500 uppercase">Rate</span>
+          {[1, 2, 3, 4, 5].map((value) => (
+            <button
+              key={value}
+              onClick={() => rate(value)}
+              disabled={savingRating}
+              title={`${value} star${value === 1 ? '' : 's'} — your ratings teach the AI what clips to make`}
+              className={`cursor-pointer text-sm leading-none transition disabled:opacity-60 ${
+                value <= rating ? 'text-acid-400' : 'text-mist-600 hover:text-mist-400'
+              }`}
+            >
+              ★
+            </button>
+          ))}
+          {rating > 0 && <span className="ml-1 text-[10px] text-mist-500">{rating}/5 saved</span>}
+        </div>
+        {clip.framing === 'gaming' && (canEdit || clip.webcam_override) && (
+          <div className="space-y-2 rounded-lg border border-ink-700 bg-ink-900/60 p-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-semibold tracking-wide text-mist-500 uppercase">
+                Webcam panel
+              </span>
+              <span className="text-[10px] text-mist-500">
+                {clip.webcam_override ? 'Manual' : 'Auto-detected'}
+              </span>
+            </div>
+            {canFixWebcam && (
+              <>
+                <div
+                  ref={previewRef}
+                  className="relative aspect-video w-full touch-none overflow-hidden rounded-md border border-ink-700 bg-ink-950"
+                  style={{
+                    backgroundImage:
+                      'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
+                    backgroundSize: '12.5% 12.5%',
+                  }}
+                >
+                  <div
+                    onPointerDown={(event) => startPreviewDrag(event, 'move')}
+                    onPointerMove={movePreviewDrag}
+                    onPointerUp={endPreviewDrag}
+                    onPointerCancel={endPreviewDrag}
+                    className="absolute cursor-move rounded-sm border border-acid-400 bg-acid-400/20"
+                    style={{
+                      left: `${panelLeft * 100}%`,
+                      top: `${panelTop * 100}%`,
+                      width: `${panelWidth * 100}%`,
+                      height: `${panelHeight * 100}%`,
+                    }}
+                  >
+                    <span className="pointer-events-none absolute inset-0 grid place-items-center text-[8px] font-semibold tracking-wide text-acid-400 uppercase">
+                      Facecam
+                    </span>
+                    <span
+                      onPointerDown={(event) => startPreviewDrag(event, 'resize')}
+                      onPointerMove={movePreviewDrag}
+                      onPointerUp={endPreviewDrag}
+                      onPointerCancel={endPreviewDrag}
+                      title="Drag sideways to zoom"
+                      className="absolute right-0 bottom-0 size-2.5 cursor-nwse-resize touch-none rounded-sm border border-acid-400 bg-ink-900"
+                    />
+                  </div>
+                </div>
+                <p className="text-[10px] leading-relaxed text-mist-500">
+                  Drag the box onto the facecam; drag its corner to zoom.
+                </p>
+                <div className="flex items-start gap-2">
+                  <div className="grid shrink-0 grid-cols-3 gap-1">
+                    <span />
+                    <button
+                      onClick={() => moveWebcam(0, -WEBCAM_MOVE_STEP)}
+                      disabled={savingWebcam || webcamY <= 0}
+                      title="Move the webcam panel up"
+                      className="webcam-control"
+                    >
+                      ↑
+                    </button>
+                    <span />
+                    <button
+                      onClick={() => moveWebcam(-WEBCAM_MOVE_STEP, 0)}
+                      disabled={savingWebcam || webcamX <= 0}
+                      title="Move the webcam panel left"
+                      className="webcam-control"
+                    >
+                      ←
+                    </button>
+                    <span className="grid place-items-center text-[9px] font-semibold text-mist-600 uppercase">
+                      Move
+                    </span>
+                    <button
+                      onClick={() => moveWebcam(WEBCAM_MOVE_STEP, 0)}
+                      disabled={savingWebcam || webcamX >= 1}
+                      title="Move the webcam panel right"
+                      className="webcam-control"
+                    >
+                      →
+                    </button>
+                    <span />
+                    <button
+                      onClick={() => moveWebcam(0, WEBCAM_MOVE_STEP)}
+                      disabled={savingWebcam || webcamY >= 1}
+                      title="Move the webcam panel down"
+                      className="webcam-control"
+                    >
+                      ↓
+                    </button>
+                    <span />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-[9px] font-semibold text-mist-600 uppercase">Zoom</span>
+                      <span className="text-[10px] tabular-nums text-mist-400">
+                        {Math.round(webcamSize * 100)}%
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1">
+                      <button
+                        onClick={() => zoomWebcam(-WEBCAM_ZOOM_STEP)}
+                        disabled={savingWebcam || webcamSize <= WEBCAM_SIZE_MIN}
+                        title="Zoom the webcam panel out"
+                        className="webcam-control text-xs"
+                      >
+                        −
+                      </button>
+                      <button
+                        onClick={() => zoomWebcam(WEBCAM_ZOOM_STEP)}
+                        disabled={savingWebcam || webcamSize >= WEBCAM_SIZE_MAX}
+                        title="Zoom the webcam panel in"
+                        className="webcam-control text-xs"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <p className="text-[10px] tabular-nums text-mist-500">
+                      X {Math.round(webcamX * 100)} · Y {Math.round(webcamY * 100)}
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  <button
+                    onClick={useSelectedWebcam}
+                    disabled={savingWebcam}
+                    className="btn btn-secondary btn-small justify-center disabled:opacity-50"
+                  >
+                    {savingWebcam ? <Spinner className="size-3.5" /> : <Icon name="check" className="size-3.5" />}
+                    Apply
+                  </button>
+                  <button
+                    onClick={resetWebcam}
+                    disabled={savingWebcam}
+                    className="btn btn-ghost btn-small justify-center disabled:opacity-50"
+                  >
+                    <Icon name="refresh" className="size-3.5" />
+                    Auto
+                  </button>
+                </div>
+                <p className="text-[10px] leading-relaxed text-mist-500">
+                  If detection framed the gameplay instead of the facecam, move and zoom the panel onto it, then Apply.
+                </p>
+              </>
+            )}
+            {webcamError && <p className="text-[10px] text-red-300">{webcamError}</p>}
+          </div>
+        )}
         {clip.render_error && (
           <p className="flex items-start gap-1.5 rounded-lg border border-red-500/25 bg-red-500/[0.06] px-2 py-1.5 text-[10px] leading-relaxed text-red-200">
             <Icon name="alert" className="mt-0.5 size-3 shrink-0 text-red-400" />

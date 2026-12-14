@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import type { Settings, SystemInfo } from '../types'
-import { Button, Field, Icon, Spinner } from './ui'
+import { Button, Field, Icon, Spinner, Toggle } from './ui'
 
 const WHISPER_MODELS = [
   { value: 'tiny', hint: 'Fastest, lowest accuracy. Good for testing.' },
@@ -163,6 +163,51 @@ export function SettingsView({
                   format reliably; tiny models often don't.
                 </p>
               )}
+            </div>
+          </section>
+
+          <section className="card p-5 sm:p-6">
+            <div className="flex items-center gap-2.5">
+              <span className="grid size-8 place-items-center rounded-lg bg-ink-800 text-brand-300">
+                <Icon name="film" className="size-4" />
+              </span>
+              <div>
+                <h2 className="text-sm font-semibold text-white">Scene tagging</h2>
+                <p className="text-[11px] text-mist-500">An omni model watches and listens, then reports events as text</p>
+              </div>
+            </div>
+
+            <div className="mt-5 space-y-5">
+              <Toggle
+                checked={settings.context_tagger}
+                onChange={(value) => update('context_tagger', value)}
+                label="Tag laughter, applause and on-screen action"
+                description="A local LFM3-Omni model scans the video first so silent action and crowd reactions reach the clipper. Needs the optional backend/requirements-omni.txt; the clipper still chooses every cut."
+              />
+
+              <Field label="Tagger model" hint="Any LFM3-Omni checkpoint that runs in Transformers">
+                <input
+                  className="input"
+                  value={settings.context_model}
+                  onChange={(event) => update('context_model', event.target.value)}
+                  placeholder="LiquidAI/LFM3-Omni-2B"
+                  spellCheck={false}
+                />
+              </Field>
+
+              <Field
+                label="Windows per video"
+                hint="90 seconds of video per model call. Long videos are sampled evenly across their length."
+              >
+                <input
+                  className="input"
+                  type="number"
+                  min={1}
+                  max={64}
+                  value={settings.context_max_windows}
+                  onChange={(event) => update('context_max_windows', Number(event.target.value) || 1)}
+                />
+              </Field>
             </div>
           </section>
 

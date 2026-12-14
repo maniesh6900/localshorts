@@ -322,3 +322,225 @@ def speaker_path(
             [(max(0.0, abs_t - start), value / scale) for abs_t, value in smoothed],
         ))
     return result
+
+
+# Webcam overlay detection for the split (gaming) template.
+#
+# Games and HUDs are full of shapes the old Haar cascade happily called a face,
+# which framed clip after clip on a random HUD element. OpenCV's YuNet detector
+# ships as a small ONNX model and is precise enough to only see actual faces:
+# on gameplay-only footage it finds nothing, so a missing facecam is detected
+# instead of being faked.
+YUNET_MODEL = Path(__file__).resolve().parent / "models" / "face_detection_yunet_2023mar.onnx"
+YUNET_SCORE = 0.7
+
+WEBCAM_MAX_SAMPLES = 30
+WEBCAM_MIN_COVERAGE = 0.35  # fraction of sampled frames the same face must appear in
+WEBCAM_MIN_FACE = 0.035  # face height as a fraction of the frame height
+WEBCAM_POS_TOL = 0.08  # clustering tolerance, fraction of the frame
+
+
+def _yunet(width: int, height: int):
+    """One detector per thread, sized for the frames it is given."""
+    import cv2
+
+    detector = getattr(_thread_state, "yunet", None)
+    if detector is None:
+        if not (hasattr(cv2, "FaceDetectorYN") and YUNET_MODEL.is_file()):
+            return None
+        detector = cv2.FaceDetectorYN.create(str(YUNET_MODEL), "", (width, height), YUNET_SCORE, 0.3, 5000)
+        _thread_state.yunet = detector
+    detector.setInputSize((width, height))
+    return detector
+
+
+def _face_boxes(frame, detector, small_w: int, small_h: int):
+    """Detect faces in one BGR frame, returning (x, y, w, h) boxes."""
+    import cv2
+
+    if detector is not None:
+        small = frame if frame.shape[1] == small_w else cv2.resize(frame, (small_w, small_h))
+        _, faces = detector.detect(small)
+        if faces is None:
+            return []
+        return [
+            (int(f[0]), int(f[1]), int(f[2]), int(f[3]))
+            for f in faces
+            if float(f[-1]) >= YUNET_SCORE and f[2] > 8 and f[3] > 8
+        ]
+
+    # No model file (or old OpenCV): fall back to the Haar cascade.
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    if gray.shape[1] != small_w:
+        gray = cv2.resize(gray, (small_w, small_h), interpolation=cv2.INTER_AREA)
+    gray = cv2.equalizeHist(gray)
+    cascade = _cascade()
+    boxes = cascade.detectMultiScale(gray, 1.1, 6, minSize=(max(16, small_h // 24), max(16, small_h // 24)))
+    return [(int(x), int(y), int(w), int(h)) for x, y, w, h in boxes]
+
+
+def webcam_box(
+    source: Path,
+    start: float,
+    end: float,
+    samples_per_sec: float = 2.0,
+    analyze_width: int = 720,
+) -> tuple[int, int, int, int] | None:
+    """Find the webcam overlay in a horizontal gaming stream.
+
+    Samples frames across [start, end] and keeps the face that shows up in the
+    same place for most of the clip — a real facecam. Gameplay-only footage
+    returns None so the caller can fall back to a centre crop.
+    """
+    try:
+        import cv2
+    except ImportError:
+        return None
+
+    cap = cv2.VideoCapture(str(source))
+    if not cap.isOpened():
+        cap.release()
+        return None
+    try:
+        width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)
+        height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
+        fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
+    finally:
+        cap.release()
+    if width <= 0 or height <= 0 or end <= start:
+        return None
+    if not (1.0 <= fps <= 240.0):
+        fps = 25.0
+
+    scale = min(1.0, analyze_width / float(width))
+    small_w, small_h = max(1, int(width * scale)), max(1, int(height * scale))
+    if small_h < 60:
+        return None
+    detector = _yunet(small_w, small_h)
+
+    # Spread the samples over the whole clip, keeping long clips quick.
+    span = end - start
+    rate = min(4.0, max(samples_per_sec, WEBCAM_MAX_SAMPLES / max(0.1, span)))
+    step_frames = max(1, int(round(fps / rate)))
+
+    cap = cv2.VideoCapture(str(source))
+    if not cap.isOpened():
+        cap.release()
+        return None
+
+    per_frame: list[list[tuple[int, int, int, int]]] = []
+    try:
+        cap.set(cv2.CAP_PROP_POS_MSEC, start * 1000.0)
+        while len(per_frame) < WEBCAM_MAX_SAMPLES:
+            for _ in range(step_frames - 1):
+                if not cap.grab():
+                    break
+            ok, frame = cap.read()
+            if not ok:
+                break
+            per_frame.append(_face_boxes(frame, detector, small_w, small_h))
+    finally:
+        cap.release()
+
+    seen = len(per_frame)
+    if not seen:
+        return None
+
+    # Cluster by matching each frame's faces to clusters from earlier frames.
+    clusters: list[dict] = []
+    for boxes in per_frame:
+        for fx, fy, fw, fh in boxes:
+            cx, cy = fx + fw / 2.0, fy + fh / 2.0
+            size = (fw + fh) / 2.0
+            target = next(
+                (
+                    c
+                    for c in clusters
+                    if abs(cx - c["cx"]) < small_w * WEBCAM_POS_TOL
+                    and abs(cy - c["cy"]) < small_h * WEBCAM_POS_TOL
+                    and 0.55 < size / c["size"] < 1.8
+                ),
+                None,
+            )
+            if target is None:
+                clusters.append({
+                    "cx": cx, "cy": cy, "size": size,
+                    "box": (fx, fy, fw, fh), "hits": 1, "boxes": [(fx, fy, fw, fh)],
+                })
+            else:
+                target["hits"] += 1
+                n = target["hits"]
+                target["cx"] += (cx - target["cx"]) / n
+                target["cy"] += (cy - target["cy"]) / n
+                target["size"] += (size - target["size"]) / n
+                target["box"] = (fx, fy, fw, fh)
+                target["boxes"].append((fx, fy, fw, fh))
+
+    if not clusters:
+        return None
+
+    def corner(cluster: dict) -> bool:
+        cx, cy = cluster["cx"], cluster["cy"]
+        return (cx < small_w * 0.33 or cx > small_w * 0.67) and (cy < small_h * 0.33 or cy > small_h * 0.67)
+
+    def score(cluster: dict) -> float:
+        coverage = cluster["hits"] / float(seen)
+        # A facecam sits in a corner in almost every stream; a face left in the
+        # middle of the frame is more likely a game character or thumbnail.
+        return coverage * (1.15 if corner(cluster) else 1.0)
+
+    best = max(clusters, key=score)
+    coverage = best["hits"] / float(seen)
+    if coverage < WEBCAM_MIN_COVERAGE:
+        return None
+    if (best["size"] / float(small_h)) < WEBCAM_MIN_FACE:
+        return None
+
+    import statistics
+
+    x = int(statistics.median(b[0] for b in best["boxes"]) / scale)
+    y = int(statistics.median(b[1] for b in best["boxes"]) / scale)
+    w = int(statistics.median(b[2] for b in best["boxes"]) / scale)
+    h = int(statistics.median(b[3] for b in best["boxes"]) / scale)
+    if w <= 0 or h <= 0:
+        return None
+    return x, y, w, h
+
+
+WEBCAM_SIZE_MIN = 0.15
+WEBCAM_SIZE_MAX = 0.45
+WEBCAM_SIZE_DEFAULT = 0.30
+WEBCAM_PANEL_ASPECT = 1080 / 768  # the split template's top panel
+
+
+def manual_webcam_region(
+    width: int,
+    height: int,
+    x: float,
+    y: float,
+    size: float,
+) -> tuple[int, int, int, int]:
+    """Manual webcam panel for streams where detection framed the wrong thing.
+
+    `x`/`y` are the panel centre as fractions of the frame (0–1) and `size` is
+    the panel width as a fraction of the frame width. Returns the source-pixel
+    window the top panel should show: a 1080:768 rectangle kept inside the frame.
+    """
+    frac = max(WEBCAM_SIZE_MIN, min(WEBCAM_SIZE_MAX, float(size)))
+    centre_x = max(0.0, min(1.0, float(x)))
+    centre_y = max(0.0, min(1.0, float(y)))
+
+    def even(value: int) -> int:
+        return max(2, value - (value % 2))
+
+    region_w = even(min(width, int(round(width * frac))))
+    region_h = even(min(height, int(round(region_w / WEBCAM_PANEL_ASPECT))))
+    if region_h > height:
+        region_h = even(height)
+        region_w = even(min(width, int(round(region_h * WEBCAM_PANEL_ASPECT))))
+
+    left = int(round(centre_x * width - region_w / 2))
+    top = int(round(centre_y * height - region_h / 2))
+    left = max(0, min(width - region_w, left))
+    top = max(0, min(height - region_h, top))
+    return int(left), int(top), int(region_w), int(region_h)

@@ -1,12 +1,19 @@
 {
-  "version": 2,
   "skills": {
     "fill-vertical": {
-      "source": "jperrello/C0BALT_CUT",
       "commit": "0e7069d603c1b96209d4650ccffc1c26d138ed0c",
-      "sourceType": "github",
+      "computedHash": "66114a360b4b3c74cd94f83f9781214e2defdd4babb95d5c894d578b3fd8437d",
       "skillPath": ".claude/skills/fill-vertical/SKILL.md",
-      "computedHash": "66114a360b4b3c74cd94f83f9781214e2defdd4babb95d5c894d578b3fd8437d"
+      "source": "jperrello/C0BALT_CUT",
+      "sourceType": "github"
+    },
+    "rederive": {
+      "commit": "f8f4629de73a04ba23f40fe4659b629364fa47e9",
+      "computedHash": "1fcafbb15387d3aeb1043a5932a752911bb1a8ffcda291db42097ecbab8bb735",
+      "skillPath": "skills/rederive/SKILL.md",
+      "source": "EricJujianZou/rederive",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

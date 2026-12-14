@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { createJob } from '../api'
-import type { SystemInfo } from '../types'
+import { CATEGORY_LABELS, type ClipCategory, type SystemInfo } from '../types'
 import { Button, Field, Icon, ProgressBar, Segmented, Spinner, Toggle } from './ui'
 import { navigate } from '../App'
 
@@ -30,8 +30,9 @@ export function CreateView({ system }: { system: SystemInfo | null }) {
   const [file, setFile] = useState<File | null>(null)
   const [url, setUrl] = useState('')
   const [count, setCount] = useState(5)
+  const [category, setCategory] = useState<ClipCategory>('general')
   const [length, setLength] = useState<keyof typeof LENGTH_PRESETS>('medium')
-  const [framing, setFraming] = useState<'blur' | 'crop'>('blur')
+  const [framing, setFraming] = useState<'blur' | 'crop' | 'gaming'>('blur')
   const [captions, setCaptions] = useState(true)
   const [language, setLanguage] = useState('auto')
   const [passes, setPasses] = useState(3)
@@ -56,6 +57,7 @@ export function CreateView({ system }: { system: SystemInfo | null }) {
     form.append('captions', String(captions))
     form.append('language', language)
     form.append('ai_passes', String(passes))
+    form.append('category', category)
     if (mode === 'url') form.append('url', url.trim())
     if (mode === 'upload' && file) form.append('file', file)
     try {
@@ -196,6 +198,27 @@ export function CreateView({ system }: { system: SystemInfo | null }) {
           <div className="divider my-5" />
 
           <div className="space-y-5">
+            <Field
+              label="What kind of video is this"
+              hint="The AI only makes the clips that suit this genre"
+            >
+              <select
+                value={category}
+                onChange={(event) => setCategory(event.target.value as ClipCategory)}
+                className="input py-2.5"
+              >
+                {(Object.keys(CATEGORY_LABELS) as ClipCategory[]).map((key) => (
+                  <option key={key} value={key}>
+                    {CATEGORY_LABELS[key]}
+                  </option>
+                ))}
+              </select>
+              <p className="hint mt-1.5">
+                Vlogs get personal, candid beats. Stand-up gets one setup-and-punchline bit. Podcasts get hot
+                takes. Rated clips from past runs in the same genre are used as a taste reference.
+              </p>
+            </Field>
+
             <Field label="How many clips" hint={`${count} clips`}>
               <Segmented
                 value={count}
@@ -231,7 +254,7 @@ export function CreateView({ system }: { system: SystemInfo | null }) {
             </Field>
 
             <Field label="Framing">
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 <FramingOption
                   active={framing === 'blur'}
                   onClick={() => setFraming('blur')}
@@ -245,6 +268,13 @@ export function CreateView({ system }: { system: SystemInfo | null }) {
                   preview="crop"
                   title="Fill the frame"
                   description="Zoomed in, classic TikTok crop"
+                />
+                <FramingOption
+                  active={framing === 'gaming'}
+                  onClick={() => setFraming('gaming')}
+                  preview="gaming"
+                  title="Gaming split"
+                  description="Webcam on top, gameplay below"
                 />
               </div>
             </Field>
@@ -360,7 +390,7 @@ function FramingOption({
 }: {
   active: boolean
   onClick: () => void
-  preview: 'blur' | 'crop'
+  preview: 'blur' | 'crop' | 'gaming'
   title: string
   description: string
 }) {
@@ -376,6 +406,11 @@ function FramingOption({
         <span className="absolute inset-0 bg-gradient-to-br from-ink-600/70 to-ink-800 blur-[3px]" />
         {preview === 'blur' ? (
           <span className="relative h-[46%] w-full bg-gradient-to-br from-mist-400/70 to-mist-500/40" />
+        ) : preview === 'gaming' ? (
+          <>
+            <span className="relative h-[40%] w-full bg-gradient-to-br from-amber-300/70 to-amber-500/40" />
+            <span className="relative h-[60%] w-full bg-gradient-to-br from-mist-400/70 to-mist-500/40" />
+          </>
         ) : (
           <span className="relative h-full w-full bg-gradient-to-br from-mist-400/70 to-mist-500/40" />
         )}

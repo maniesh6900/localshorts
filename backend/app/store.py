@@ -41,6 +41,26 @@ def init_db() -> None:
             )
             """
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS clip_feedback (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at REAL NOT NULL,
+                job_id TEXT NOT NULL,
+                clip_index INTEGER NOT NULL,
+                category TEXT NOT NULL DEFAULT 'general',
+                rating INTEGER NOT NULL,
+                title TEXT NOT NULL DEFAULT '',
+                hook TEXT NOT NULL DEFAULT '',
+                transcript TEXT NOT NULL DEFAULT '',
+                duration REAL NOT NULL DEFAULT 0,
+                UNIQUE(job_id, clip_index)
+            )
+            """
+        )
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_feedback_category ON clip_feedback(category, rating)"
+        )
 
 
 def new_job(options: dict[str, Any], source_kind: str, source_url: str = "") -> dict[str, Any]:
@@ -127,7 +147,81 @@ def delete_job(job_id: str) -> bool:
     with _lock, _connect() as conn:
         cur = conn.execute("DELETE FROM jobs WHERE id = ?", (job_id,))
         deleted = cur.rowcount > 0
+        # Rated clips are taste references for future jobs, so they outlive the
+        # project they came from. Only the project row goes away.
     return deleted
+
+
+def rate_clip(job_id: str, index: int, rating: int) -> dict[str, Any] | None:
+    """Save a 1-5 star rating for one clip and mirror it onto the job's clip.
+
+    A rating of 0 clears it. Ratings are also copied into `clip_feedback` so
+    later projects in the same category can be prompted with what the creator
+    liked and disliked.
+    """
+    job = get_job(job_id)
+    if not job:
+        return None
+    clips = list(job.get("clips") or [])
+    target = next((c for c in clips if int(c.get("index", -1)) == index), None)
+    if target is None:
+        return None
+
+    rating = max(0, min(5, int(rating)))
+    for clip in clips:
+        if int(clip.get("index", -1)) == index:
+            clip["rating"] = rating
+    update_job(job_id, clips=clips)
+
+    category = str((job.get("options") or {}).get("category") or "general")
+    with _lock, _connect() as conn:
+        if rating <= 0:
+            conn.execute(
+                "DELETE FROM clip_feedback WHERE job_id = ? AND clip_index = ?",
+                (job_id, index),
+            )
+        else:
+            conn.execute(
+                """INSERT INTO clip_feedback
+                   (created_at, job_id, clip_index, category, rating, title, hook, transcript, duration)
+                   VALUES (?,?,?,?,?,?,?,?,?)
+                   ON CONFLICT(job_id, clip_index) DO UPDATE SET
+                     created_at = excluded.created_at,
+                     category = excluded.category,
+                     rating = excluded.rating,
+                     title = excluded.title,
+                     hook = excluded.hook,
+                     transcript = excluded.transcript,
+                     duration = excluded.duration""",
+                (
+                    time.time(), job_id, index, category, rating,
+                    str(target.get("title") or "")[:120],
+                    str(target.get("hook") or "")[:120],
+                    str(target.get("transcript") or "")[:800],
+                    float(target.get("duration") or 0),
+                ),
+            )
+    return {"clip_index": index, "rating": rating, "category": category}
+
+
+def feedback_examples(category: str, limit: int = 6) -> list[dict[str, Any]]:
+    """The creator's strongest likes and dislikes for a category, newest first."""
+    with _lock, _connect() as conn:
+        rows = conn.execute(
+            """SELECT * FROM clip_feedback
+               WHERE category = ? AND rating > 0
+               ORDER BY rating DESC, created_at DESC LIMIT ?""",
+            (category, limit),
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def feedback_counts() -> dict[str, int]:
+    with _lock, _connect() as conn:
+        rows = conn.execute(
+            "SELECT category, COUNT(*) AS total FROM clip_feedback GROUP BY category"
+        ).fetchall()
+    return {str(r["category"]): int(r["total"]) for r in rows}
 
 
 def mark_interrupted() -> None:

@@ -81,7 +81,7 @@ def prepare(job: dict[str, Any], index: int, payload: dict[str, Any]) -> tuple[d
     clip = next((c for c in job.get("clips") or [] if int(c.get("index", -1)) == index), None)
     if clip is None:
         raise EditorError("That clip is not part of this project any more.")
-    if not clip.get("edit_source") or not clip.get("words"):
+    if not clip.get("edit_source") or "words" not in clip:
         raise EditorError(
             "This clip was rendered before the editor existed. Re-run the project once, then edit the new clips."
         )
@@ -106,7 +106,7 @@ def prepare(job: dict[str, Any], index: int, payload: dict[str, Any]) -> tuple[d
         raise EditorError("Keep at least 3 seconds of clip.")
 
     framing = payload.get("framing", clip.get("framing", "blur"))
-    if framing not in ("blur", "crop"):
+    if framing not in ("blur", "crop", "gaming"):
         framing = "blur"
     captions = bool(payload.get("captions", clip.get("captions", True)))
     hook = str(payload.get("hook", clip.get("hook", "")) or "").strip()[:90]
@@ -118,6 +118,23 @@ def prepare(job: dict[str, Any], index: int, payload: dict[str, Any]) -> tuple[d
     except (TypeError, ValueError) as exc:
         raise EditorError("Volume must be a number.") from exc
 
+    # A manual webcam position/size fixes streams where detection framed the
+    # wrong part of the gameplay. Explicit null puts it back on auto.
+    raw_override = payload.get("webcam_override", clip.get("webcam_override"))
+    webcam_override = None
+    if isinstance(raw_override, dict):
+        try:
+            wx = float(raw_override.get("x", 0.5))
+            wy = float(raw_override.get("y", 0.5))
+            size = float(raw_override.get("size", focus.WEBCAM_SIZE_DEFAULT))
+        except (TypeError, ValueError) as exc:
+            raise EditorError("Webcam position and zoom must be numbers.") from exc
+        webcam_override = {
+            "x": round(_clamp(wx, 0.0, 1.0), 3),
+            "y": round(_clamp(wy, 0.0, 1.0), 3),
+            "size": round(_clamp(size, focus.WEBCAM_SIZE_MIN, focus.WEBCAM_SIZE_MAX), 3),
+        }
+
     edits = {
         "start": round(start, 3),
         "end": round(end, 3),
@@ -126,6 +143,7 @@ def prepare(job: dict[str, Any], index: int, payload: dict[str, Any]) -> tuple[d
         "hook": hook,
         "offset": offset,
         "volume": round(volume, 2),
+        "webcam_override": webcam_override,
     }
     return clip, edits
 
@@ -174,7 +192,7 @@ def _finish_import(job_id: str, index: int) -> None:
     temp_path = out_path.with_name(f"{out_path.stem}.import.mp4")
     options = job.get("options") or {}
     settings = load_settings()
-    framing = clip.get("framing") if clip.get("framing") in ("blur", "crop") else "blur"
+    framing = clip.get("framing") if clip.get("framing") in ("blur", "crop", "gaming") else "blur"
     captions = bool(clip.get("captions", options.get("captions", True)))
     info = media.video_info(source)
     duration = float(info["duration"])
@@ -207,9 +225,13 @@ def _finish_import(job_id: str, index: int) -> None:
         words = []
 
     track = None
+    webcam_box = None
     if framing == "crop":
         _patch(job_id, index, render_stage="Finding the speaker…", render_progress=55)
         track = focus.speaker_path(source, 0.0, duration)
+    elif framing == "gaming":
+        _patch(job_id, index, render_stage="Finding the webcam…", render_progress=55)
+        webcam_box = focus.webcam_box(source, 0.0, duration)
 
     _patch(job_id, index, render_stage="Rendering with subtitles…", render_progress=70)
     media.render_clip(
@@ -223,6 +245,7 @@ def _finish_import(job_id: str, index: int) -> None:
         captions,
         bool(info["has_audio"]),
         focus=track,
+        webcam_box=webcam_box,
     )
     os.replace(temp_path, out_path)
     thumb = media.make_thumbnail(out_path, min(1.2, max(0.1, duration / 3)))
@@ -265,7 +288,24 @@ def _render(job_id: str, index: int, edits: dict[str, Any]) -> None:
     source = Path(str(clip["edit_source"]))
     out_path = CLIPS_DIR / job_id / f"clip_{index + 1:02d}.mp4"
     temp_path = out_path.with_name(f"{out_path.stem}.edit.mp4")
-    focus = clip.get("focus") or None
+    track = clip.get("focus") or None
+    webcam_box = clip.get("webcam_box") or None
+    webcam_region = None
+    override = edits.get("webcam_override")
+    if edits["framing"] == "gaming":
+        if override:
+            # Manual position/zoom: skip detection entirely.
+            info = media.video_info(source)
+            webcam_region = focus.manual_webcam_region(
+                info["width"],
+                info["height"],
+                override["x"],
+                override["y"],
+                override["size"],
+            )
+        else:
+            # Recompute for the edited range (or when switching templates).
+            webcam_box = focus.webcam_box(source, float(edits["start"]), float(edits["end"]))
 
     _patch(job_id, index, render_stage="Rendering edited clip…", render_progress=35)
     media.render_clip(
@@ -278,9 +318,11 @@ def _render(job_id: str, index: int, edits: dict[str, Any]) -> None:
         edits["framing"],
         edits["captions"],
         bool(clip.get("has_audio", True)),
-        focus=focus,
+        focus=track,
         offset=edits["offset"],
         gain=edits["volume"],
+        webcam_box=webcam_box,
+        webcam_region=webcam_region,
     )
     os.replace(temp_path, out_path)
     thumb = media.make_thumbnail(out_path, min(1.2, max(0.1, (edits["end"] - edits["start"]) / 3)))

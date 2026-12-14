@@ -7,7 +7,7 @@ import traceback
 from pathlib import Path
 from typing import Any
 
-from . import focus, llm, media, store
+from . import context, focus, llm, media, store
 from .config import CLIPS_DIR, SOURCES_DIR, ensure_dirs_for_job, load_settings, media_url
 from .hinglish import has_devanagari, romanize_transcript, to_hinglish
 from .transcribe import transcribe
@@ -111,9 +111,29 @@ def _process(job_id: str) -> None:
     if romanize_transcript(transcript):
         store.append_log(job_id, "Converted Hindi captions to Hinglish.")
 
-    # 3. Pick the moments with the local LLM
+    # 2b. Optional: watch the video and listen to its soundtrack with LFM3-Omni
+    # so laughter, applause and silent action become text lines the transcript
+    # cannot provide. It is a hint only: a failure here never fails the job.
+    events: list[dict[str, Any]] = []
+    if context.enabled(settings):
+        def tagging(stage: str, pct: float) -> None:
+            progress(stage, 55 + max(0.0, min(100.0, pct)) / 100)
+
+        progress("Tagging scenes (laughter, applause, action)…", 55)
+        events, message = context.tag_scenes(source_path, duration, settings, tagging)
+        store.append_log(job_id, message)
+
+    # 3. Pick the moments with the local LLM, using the creator's past ratings
+    # for this genre as a taste reference.
+    category = str(options.get("category") or "general")
+    references = store.feedback_examples(category)
+    if references:
+        store.append_log(
+            job_id,
+            f"Using {len(references)} rated clip(s) from past {category} videos as a reference.",
+        )
     progress("Asking the AI for the best moments…", 55)
-    clips, warning = llm.analyze(transcript, options, settings, progress)
+    clips, warning = llm.analyze(transcript, options, settings, progress, references, events)
     if warning:
         store.append_log(job_id, warning)
     if not clips:
@@ -131,7 +151,9 @@ def _process(job_id: str) -> None:
             progress(stage, 56 + (max(0.0, min(100.0, pct)) / 100) * 8)
 
         progress(f"Reviewing the cuts ({passes} passes)…", 56)
-        clips, review_log = llm.refine(transcript, clips, options, settings, reviewing, passes)
+        clips, review_log = llm.refine(
+            transcript, clips, options, settings, reviewing, passes, events
+        )
         for line in review_log:
             store.append_log(job_id, line)
         for clip in clips:
@@ -152,6 +174,7 @@ def _process(job_id: str) -> None:
         clip_words = [w for w in words if w["end"] > start and w["start"] < end]
         out_path = clip_dir / f"clip_{index + 1:02d}.mp4"
         track = None
+        webcam_box = None
         if framing == "crop":
             progress(f"Finding the speaker in clip {index + 1}…", base)
             track = focus.speaker_path(source_path, start, end)
@@ -159,6 +182,16 @@ def _process(job_id: str) -> None:
                 cuts = len(track) - 1
                 suffix = f" with {cuts} cut{'s' if cuts != 1 else ''} between speakers" if cuts else ""
                 store.append_log(job_id, f"Framed clip {index + 1} on the person speaking{suffix}.")
+        elif framing == "gaming":
+            progress(f"Finding the webcam in clip {index + 1}…", base)
+            webcam_box = focus.webcam_box(source_path, start, end)
+            if webcam_box:
+                store.append_log(job_id, f"Framed clip {index + 1} on the webcam overlay.")
+            else:
+                store.append_log(
+                    job_id,
+                    f"No facecam found for clip {index + 1} — framed it as a single crop instead.",
+                )
         media.render_clip(
             source_path,
             out_path,
@@ -170,6 +203,7 @@ def _process(job_id: str) -> None:
             captions,
             info["has_audio"],
             focus=track,
+            webcam_box=webcam_box,
         )
         thumb = media.make_thumbnail(out_path, min(1.2, max(0.1, (end - start) / 3)))
         spoken = " ".join(w["word"] for w in clip_words).strip()
@@ -187,6 +221,7 @@ def _process(job_id: str) -> None:
             "orig_end": round(end, 3),
             "words": clip_words,
             "focus": track or [],
+            "webcam_box": list(webcam_box) if webcam_box else [],
             "framing": framing,
             "captions": captions,
             "has_audio": info["has_audio"],

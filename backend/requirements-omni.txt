@@ -1,0 +1,24 @@
+# Optional: scene tagging with LFM3-Omni (Settings -> Scene tagging).
+#
+# This is a second inference stack next to faster-whisper and Ollama, so it is
+# kept out of requirements.txt. Install it only when you turn the tagger on:
+#
+#   pip install -r requirements-omni.txt
+#
+# CPU-only machines should install torch from the CPU index first to avoid a
+# multi-GB CUDA download:
+#
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#
+# The first tagged job downloads the checkpoint (~4-5 GB) from Hugging Face.
+transformers==5.23.0
+accelerate
+torch
+torchvision
+pillow
+soundfile
+librosa
+
+# torchcodec is deliberately absent: it needs FFmpeg's shared libraries, which
+# the usual Windows builds do not ship. The tagger cuts the soundtrack to a WAV
+# with ffmpeg instead, so it never decodes audio out of a container itself.

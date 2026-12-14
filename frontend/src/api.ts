@@ -1,4 +1,4 @@
-import type { Job, Settings, SttTask, SystemInfo } from './types'
+import type { Clip, Job, Settings, SttTask, SystemInfo } from './types'
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, init)
@@ -21,6 +21,21 @@ export const api = {
   job: (id: string) => request<Job>(`/api/jobs/${id}`),
   deleteJob: (id: string) => request<{ deleted: boolean }>(`/api/jobs/${id}`, { method: 'DELETE' }),
   retryJob: (id: string) => request<Job>(`/api/jobs/${id}/retry`, { method: 'POST' }),
+  editClip: (jobId: string, index: number, edits: Record<string, unknown>) =>
+    request<Clip>(`/api/jobs/${jobId}/clips/${index}/render`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(edits),
+    }),
+  rateClip: (jobId: string, index: number, rating: number) =>
+    request<{ clip_index: number; rating: number; category: string }>(
+      `/api/jobs/${jobId}/clips/${index}/rating`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rating }),
+      },
+    ),
   stt: (id: string) => request<SttTask>(`/api/stt/${id}`),
   cancelStt: (id: string) => request<{ deleted: boolean }>(`/api/stt/${id}`, { method: 'DELETE' }),
   settings: () => request<Settings>('/api/settings'),

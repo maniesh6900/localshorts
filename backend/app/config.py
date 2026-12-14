@@ -24,6 +24,11 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "language": "auto",  # auto or ISO code such as "en"
     "cookies_from_browser": "",  # chrome | firefox | edge | safari | opera | brave | "" = off
     "cookies_file": "",  # path to an exported Netscape cookies.txt, "" = off
+    # Scene tagging with LFM3-Omni: laughter, applause and on-screen action fed
+    # to the clip LLM as text. Off by default; needs requirements-omni.txt.
+    "context_tagger": False,
+    "context_model": "LiquidAI/LFM3-Omni-2B",
+    "context_max_windows": 16,  # 90s windows per video; long videos are spread
 }
 
 _lock = threading.Lock()

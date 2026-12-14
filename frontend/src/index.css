@@ -90,6 +90,13 @@
     @apply gap-1.5 rounded-lg px-2.5 py-1.5 text-xs;
   }
 
+  /* Square nudge/zoom buttons in the webcam panel controls. */
+  .webcam-control {
+    @apply grid size-6 cursor-pointer place-items-center rounded-md border border-ink-600 text-[11px]
+      font-bold leading-none text-mist-400 transition hover:border-ink-600 hover:bg-ink-800 hover:text-mist-200
+      disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full border border-ink-700 bg-ink-800/80 px-2.5 py-1 text-xs font-medium text-mist-400;
   }
